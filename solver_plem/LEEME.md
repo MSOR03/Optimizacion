@@ -61,6 +61,18 @@ La ronda `red` no usa LNS: HiGHS la resuelve al óptimo en segundos.
 En la integrada, con el mismo tiempo, el LNS mejora el MIP solo en ~0,8 %
 (≈ 1,7 puntos de la fórmula).
 
+### Ensayo de 40 min (E3 integrado, `--tiempo 2400`, 6 hilos)
+
+| Momento | MIP + LNS | MIP solo |
+|---|---|---|
+| 20 s (equipo00) | 66.381.349 | 66.381.349 |
+| 1 min | 63.788.338 | 63.788.338 |
+| 5 min | 63.242.729 | 63.242.729 |
+| 40 min | **63.164.021** (gap 0,20 %) | 63.181.017 (gap 0,21 %) |
+
+Casi toda la mejora llega en los primeros 5 minutos. De ahí en adelante se
+gana ~0,1 % (≈ 0,25 puntos). Con LNS, la última mejora llegó al minuto 19.
+
 ## Modelo
 
 Índices: sitio `i`, cliente `j`, pieza `k`, patrón `p`.
