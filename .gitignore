@@ -1,0 +1,8 @@
+# entorno virtual (cada quien lo crea con: python3 -m venv .venv && .venv/bin/pip install highspy)
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# archivos temporales del solver y soluciones generadas (no subir entregas al repo)
+*.tmp
+/equipo[0-9][0-9].json

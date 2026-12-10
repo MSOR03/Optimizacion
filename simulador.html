@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corte y Despacho</title>
+<style>
+:root{
+  --surface:#fcfcfb; --surface-2:#f0efec; --surface-3:#e4e3df;
+  --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#8a8984;
+  --grid:#e4e3df; --line:#cfceca;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#4a3aa7; --s8:#e34948;
+  --seq-lo:#9ec5f4; --seq-hi:#1c5cab;
+  --good:#0ca30c; --critical:#d03b3b; --warning:#fab219;
+  --accent:#2a78d6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --surface:#1a1a19; --surface-2:#242423; --surface-3:#2f2f2d;
+    --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#8f8e87;
+    --grid:#2f2f2d; --line:#44433f;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+    --seq-lo:#184f95; --seq-hi:#86b6ef;
+    --accent:#3987e5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --surface:#1a1a19; --surface-2:#242423; --surface-3:#2f2f2d;
+  --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#8f8e87;
+  --grid:#2f2f2d; --line:#44433f;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --seq-lo:#184f95; --seq-hi:#86b6ef;
+  --accent:#3987e5; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}
+header .meta{color:var(--ink-2);font-size:13px}
+.spacer{flex:1}
+button,select,label.file{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover,label.file:hover{background:var(--surface-3)}
+button.primary{background:var(--accent);color:#fff;border-color:transparent}
+label.file input{display:none}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;align-content:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.panel h2{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pMapa{grid-row:span 2}
+#mapaWrap svg{width:100%;height:auto;display:block;background:var(--surface);border-radius:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi .l{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink-3)}
+.errores{background:color-mix(in oklab,var(--critical) 12%,var(--surface));border:1px solid var(--critical);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:13px}
+.errores b{color:var(--critical)}
+.errores li{margin:2px 0}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;border-top:1px solid var(--line)}
+.controls input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.fase{font-variant-numeric:tabular-nums;font-weight:650;min-width:150px}
+.barras{display:grid;gap:6px}
+.barra{display:grid;grid-template-columns:90px 1fr 92px;gap:8px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.barra .t{height:12px;border-radius:4px;background:var(--surface-3);overflow:hidden;position:relative}
+.barra .t i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transition:width .25s}
+.barra .n{text-align:right;color:var(--ink-2)}
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px}
+.pat svg{width:100%;height:auto;display:block}
+.pat .cap{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:4px;font-variant-numeric:tabular-nums}
+.pat .cap b{color:var(--ink)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .1s;z-index:10;max-width:280px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:6px}
+.leyenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.vacio{color:var(--ink-3);padding:40px;text-align:center}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-3);color:var(--ink-2);text-transform:none;letter-spacing:0}
+svg text{fill:var(--ink-2);font-size:11px;font-family:inherit}
+.cliente{fill:var(--surface-3);stroke:var(--ink-3);stroke-width:1}
+.cliente.ok{fill:var(--s3);stroke:var(--surface)}
+.sitio{stroke:var(--surface);stroke-width:2}
+.arco{stroke-linecap:round;opacity:.75}
+.arco.mal{stroke:var(--critical)!important;stroke-dasharray:4 3;opacity:1}
+.pieza{stroke:var(--surface);stroke-width:6}
+.corte{stroke:var(--ink);stroke-width:7;stroke-dasharray:28 18;opacity:.55}
+.lamina{fill:var(--surface-3)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--grid)}
+th{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.num,th.num{text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <h1>Corte y Despacho</h1>
+  <span class="meta" id="metaInst">Carga la instancia y tu solución (equipoNN.json).</span>
+  <span class="spacer"></span>
+  <label class="file">Instancia <input type="file" id="fInst" accept=".json"></label>
+  <label class="file">Solución <input type="file" id="fSol" accept=".json"></label>
+  <button id="btnTema" title="Cambiar tema">◐</button>
+</header>
+<main>
+  <section class="panel" id="pMapa"><h2>Red de despacho <span class="pill" id="pillRonda"></span></h2><div id="mapaWrap"><div class="vacio">Sin instancia</div></div><div class="leyenda" id="legMapa"></div></section>
+  <section class="panel" id="pRes"><h2>Resultado</h2><div id="resWrap"><div class="vacio">Sin solución</div></div></section>
+  <section class="panel" id="pSitios"><h2 id="tSitios">Sitios de corte</h2><div id="sitiosWrap"></div></section>
+  <section class="panel" id="pPats" style="grid-column:1/-1"><h2>Patrones usados <select id="selSitio"></select></h2><div id="patsWrap"><div class="vacio">Sin producción</div></div><div class="leyenda" id="legPats"></div></section>
+</main>
+<div class="controls">
+  <button id="btnPlay" class="primary">▶ Reproducir</button>
+  <span class="fase" id="fase">—</span>
+  <input type="range" id="slider" min="0" max="100" value="100" step="0.01">
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/* ===================== Motor (réplica de validador.py §3) ===================== */
+const MAX_ERRORES = 25;
+const esEntero = v => Number.isInteger(v);
+function evaluar(inst, sol){
+  const E = [], ronda = inst.meta.ronda;
+  const K = inst.piezas.length, P = inst.patrones.length, m = inst.sitios.length, n = inst.clientes.length;
+  const peso = inst.piezas.map(p => p.peso_g), wmin = inst.parametros.peso_minimo_g;
+  const fallo = errs => ({valida:false, errores:errs.length > MAX_ERRORES ? [...errs.slice(0, MAX_ERRORES), `... y ${errs.length - MAX_ERRORES} errores más`] : errs});
+  const meta = sol && sol.meta;
+  if (!meta || typeof meta !== 'object') return fallo(["la solucion no tiene bloque 'meta'"]);
+  for (const c of ['equipo', 'instancia_id', 'version_esquema']) if (!(c in meta)) E.push(`meta.${c} es obligatorio`);
+  if (meta.instancia_id !== inst.meta.id) E.push(`meta.instancia_id=${JSON.stringify(meta.instancia_id)} no coincide con la instancia ${inst.meta.id}`);
+  if (meta.version_esquema !== '1.0') E.push("meta.version_esquema debe ser '1.0'");
+  if (E.length) return fallo(E);
+
+  const usaProd = ronda === 'corte' || ronda === 'integrado', usaEnv = ronda === 'red' || ronda === 'integrado';
+  const prodIK = [...Array(m)].map(() => Array(K).fill(0)), lamI = Array(m).fill(0);
+  const envIK = [...Array(m)].map(() => Array(K).fill(0)), recJK = [...Array(n)].map(() => Array(K).fill(0));
+  const prodOk = [], envOk = [];
+  if (usaProd){
+    let prod = sol.produccion; if (!Array.isArray(prod) || !prod.length){ E.push('produccion debe ser una lista no vacia'); prod = []; }
+    const vistos = new Set();
+    prod.forEach((r, t) => {
+      const i = r && r.sitio, p = r && r.patron, z = r && r.veces;
+      if (!(esEntero(i) && i >= 0 && i < m)) return E.push(`produccion[${t}]: sitio=${JSON.stringify(i)} fuera de rango 0..${m - 1}`);
+      if (!(esEntero(p) && p >= 0 && p < P)) return E.push(`produccion[${t}]: patron=${JSON.stringify(p)} fuera de rango 0..${P - 1}`);
+      if (!(esEntero(z) && z >= 1)) return E.push(`produccion[${t}]: veces=${JSON.stringify(z)} debe ser un entero >= 1`);
+      if (vistos.has(i + ',' + p)) return E.push(`produccion[${t}]: el par (sitio ${i}, patron ${p}) esta repetido`);
+      vistos.add(i + ',' + p); lamI[i] += z; prodOk.push(r);
+      inst.patrones[p].piezas.forEach((a, k) => prodIK[i][k] += a * z);
+    });
+    inst.sitios.forEach((s, i) => { if (lamI[i] > s.capacidad_laminas) E.push(`sitio ${i}: usa ${lamI[i]} laminas y su capacidad es ${s.capacidad_laminas}`); });
+  }
+  if (usaEnv){
+    let env = sol.envios; if (!Array.isArray(env) || !env.length){ E.push('envios debe ser una lista no vacia'); env = []; }
+    const vistos = new Set();
+    env.forEach((r, t) => {
+      const i = r && r.sitio, j = r && r.cliente, x = r && r.piezas;
+      if (!(esEntero(i) && i >= 0 && i < m)) return E.push(`envios[${t}]: sitio=${JSON.stringify(i)} fuera de rango 0..${m - 1}`);
+      if (!(esEntero(j) && j >= 0 && j < n)) return E.push(`envios[${t}]: cliente=${JSON.stringify(j)} fuera de rango 0..${n - 1}`);
+      if (!(Array.isArray(x) && x.length === K && x.every(q => esEntero(q) && q >= 0))) return E.push(`envios[${t}] (${i}->${j}): piezas debe ser una lista de ${K} enteros >= 0`);
+      if (vistos.has(i + ',' + j)) return E.push(`envios[${t}]: el arco (sitio ${i}, cliente ${j}) esta repetido`);
+      vistos.add(i + ',' + j);
+      const w = x.reduce((s, q, k) => s + q * peso[k], 0);
+      if (w === 0) return E.push(`envios[${t}] (${i}->${j}): envio vacio`);
+      if (w < wmin) E.push(`envios[${t}] (${i}->${j}): pesa ${w / 1000} kg, menos que el minimo ${wmin / 1000} kg`);
+      x.forEach((q, k) => { envIK[i][k] += q; recJK[j][k] += q; });
+      envOk.push(r);
+    });
+    inst.clientes.forEach((c, j) => { for (let k = 0; k < K; k++) if (recJK[j][k] !== c.demanda[k]) E.push(`cliente ${j}, pieza ${k}: recibe ${recJK[j][k]} y pide ${c.demanda[k]} (demanda exacta)`); });
+    inst.sitios.forEach((s, i) => {
+      const disp = ronda === 'integrado' ? prodIK[i] : s.inventario, fuente = ronda === 'integrado' ? 'produce' : 'tiene en inventario';
+      for (let k = 0; k < K; k++) if (envIK[i][k] > disp[k]) E.push(`sitio ${i}, pieza ${k}: envia ${envIK[i][k]} y ${fuente} ${disp[k]}`);
+    });
+  }
+  if (ronda === 'corte') for (let k = 0; k < K; k++){
+    const D = inst.clientes.reduce((s, c) => s + c.demanda[k], 0), Pk = prodIK.reduce((s, v) => s + v[k], 0);
+    if (Pk < D) E.push(`pieza ${k}: se producen ${Pk} y la demanda total es ${D}`);
+  }
+  const base = {prodIK, lamI, envIK, prodOk, envOk};
+  if (E.length) return {...fallo(E), ...base};
+
+  // §3.3 costos
+  const L = inst.parametros.lamina.ancho, H = inst.parametros.lamina.alto;
+  let cp = 0, cortes = 0, laminas = 0, ceMili = 0, pesoTot = 0;
+  const detProd = [], detEnv = [];
+  if (usaProd) for (const r of sol.produccion){
+    const s = inst.sitios[r.sitio], p = inst.patrones[r.patron], c = r.veces * (s.costo_lamina + s.costo_corte * p.num_cortes);
+    cp += c; cortes += r.veces * p.num_cortes; laminas += r.veces;
+    detProd.push({sitio:r.sitio, patron:r.patron, veces:r.veces, cortes:r.veces * p.num_cortes, costo:c});
+  }
+  if (usaEnv) for (const r of sol.envios){
+    const w = r.piezas.reduce((s, q, k) => s + q * peso[k], 0), t = inst.tarifas[r.sitio][r.cliente];
+    ceMili += t * w; pesoTot += w;
+    detEnv.push({sitio:r.sitio, cliente:r.cliente, piezas:r.piezas, peso_g:w, tarifa:t, costo:t * w / 1000});
+  }
+  const areaDem = inst.clientes.reduce((s, c) => s + c.demanda.reduce((a, q, k) => a + q * inst.piezas[k].ancho * inst.piezas[k].alto, 0), 0);
+  const objetivo = ronda === 'corte' ? cp : ronda === 'red' ? ceMili / 1000 : (cp * 1000 + ceMili) / 1000;
+  return {valida:true, errores:[], ...base, objetivo,
+    costo_produccion:ronda === 'red' ? null : cp, costo_envio:ronda === 'corte' ? null : ceMili / 1000,
+    laminas, cortes, aprovechamiento:laminas ? areaDem / (laminas * L * H) : null,
+    num_envios:detEnv.length, peso_total_kg:pesoTot / 1000, detalle_produccion:detProd, detalle_envios:detEnv,
+    sobrante:ronda === 'integrado' ? prodIK.map((v, i) => v.map((q, k) => q - envIK[i][k])) : null};
+}
+
+/* ===================== Utilidades ===================== */
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const SER = ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+const colSitio = i => `var(${SER[i % SER.length]})`;
+const colPieza = (k, K) => `color-mix(in oklab, var(--seq-lo), var(--seq-hi) ${K > 1 ? Math.round(k / (K - 1) * 100) : 50}%)`;
+const fmt = (v, d = 0) => v == null ? '—' : v.toLocaleString('es-CO', {maximumFractionDigits:d});
+const cop = v => v == null ? '—' : '$' + fmt(v, 0);
+const kg = g => fmt(g / 1000, 1) + ' kg';
+function el(tag, attrs = {}, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function tip(e, html){ const t = $('tip'); t.innerHTML = html; t.style.opacity = 1; t.style.left = Math.min(e.clientX + 12, innerWidth - 290) + 'px'; t.style.top = (e.clientY + 12) + 'px'; }
+function hideTip(){ $('tip').style.opacity = 0; }
+function conTip(nodo, fn){ nodo.addEventListener('mousemove', e => tip(e, fn())); nodo.addEventListener('mouseleave', hideTip); }
+
+/* ===================== Estado y carga ===================== */
+const S = {inst:null, sol:null, ev:null, t:1, play:false, sitio:0};
+$('fInst').onchange = async e => { S.inst = JSON.parse(await e.target.files[0].text()); recalcular(); };
+$('fSol').onchange = async e => { S.sol = JSON.parse(await e.target.files[0].text()); recalcular(); };
+$('btnTema').onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; };
+$('selSitio').onchange = e => { S.sitio = +e.target.value; dibujarPatrones(); };
+(async () => {   // simulador.html?instancia=I.json&solucion=S.json (servido con python -m http.server)
+  const q = new URLSearchParams(location.search);
+  try {
+    if (q.get('instancia')) S.inst = await (await fetch(q.get('instancia'), {cache:'no-store'})).json();
+    if (q.get('solucion')) S.sol = await (await fetch(q.get('solucion'), {cache:'no-store'})).json();
+  } catch (err) { console.warn(err); }
+  recalcular();
+})();
+
+function recalcular(){
+  if (!S.inst) return;
+  const m = S.inst.meta, par = S.inst.parametros;
+  $('metaInst').textContent = `${m.id} · ${S.inst.sitios.length} sitios · ${S.inst.clientes.length} clientes · ${S.inst.piezas.length} piezas · ${S.inst.patrones.length} patrones · W_min ${par.peso_minimo_g / 1000} kg`;
+  $('pillRonda').textContent = m.ronda;
+  S.ev = S.sol ? evaluar(S.inst, S.sol) : null;
+  $('tSitios').textContent = m.ronda === 'red' ? 'Inventario usado por sitio' : 'Láminas por sitio (capacidad)';
+  $('pPats').style.display = m.ronda === 'red' ? 'none' : '';
+  const sel = $('selSitio'); sel.innerHTML = S.inst.sitios.map(s => `<option value="${s.id}">${s.nombre}</option>`).join('');
+  sel.value = S.sitio = Math.min(S.sitio, S.inst.sitios.length - 1);
+  S.t = 1; S.play = false; $('btnPlay').textContent = '▶ Reproducir';
+  dibujarMapa(); dibujarResultado(); dibujarSitios(); dibujarPatrones(); render();
+}
+
+/* ===================== Mapa ===================== */
+const MW = 620, MH = 620, PAD = 26;
+let mapa = null;
+function dibujarMapa(){
+  const inst = S.inst, lado = 300;
+  const px = x => PAD + x / lado * (MW - 2 * PAD), py = y => MH - PAD - y / lado * (MH - 2 * PAD);
+  const svg = el('svg', {viewBox:`0 0 ${MW} ${MH}`});
+  for (let v = 0; v <= lado; v += 50){ el('line', {x1:px(v), x2:px(v), y1:py(0), y2:py(lado), stroke:'var(--grid)'}, svg); el('line', {x1:px(0), x2:px(lado), y1:py(v), y2:py(v), stroke:'var(--grid)'}, svg); }
+  const gA = el('g', {}, svg), gC = el('g', {}, svg), gS = el('g', {}, svg), gT = el('g', {}, svg);
+  const peso = inst.piezas.map(p => p.peso_g), wmin = inst.parametros.peso_minimo_g;
+  const pesoCli = inst.clientes.map(c => c.demanda.reduce((s, q, k) => s + q * peso[k], 0));
+  const maxW = Math.max(...pesoCli);
+  const env = S.ev && S.ev.envOk ? S.ev.envOk : [];
+  const arcos = env.map(r => {
+    const s = inst.sitios[r.sitio], c = inst.clientes[r.cliente];
+    const w = r.piezas.reduce((a, q, k) => a + q * peso[k], 0);
+    const ln = el('line', {x1:px(s.x), y1:py(s.y), x2:px(s.x), y2:py(s.y), class:'arco' + (w < wmin ? ' mal' : ''), 'stroke-width':1.5 + 5 * w / maxW}, gA);
+    ln.style.stroke = colSitio(r.sitio);
+    conTip(ln, () => `<b>${s.nombre} → ${c.nombre}</b><br>${kg(w)} ${w < wmin ? `<b style="color:var(--critical)">&lt; mínimo ${kg(wmin)}</b>` : `(mínimo ${kg(wmin)})`}<br>tarifa $${fmt(inst.tarifas[r.sitio][r.cliente])}/kg · costo ${cop(inst.tarifas[r.sitio][r.cliente] * w / 1000)}<br>` + r.piezas.map((q, k) => q ? `${inst.piezas[k].nombre}×${q}` : '').filter(Boolean).join(' '));
+    const camion = el('circle', {r:4, cx:px(s.x), cy:py(s.y)}, gT); camion.style.fill = colSitio(r.sitio); camion.style.display = 'none';
+    return {r, ln, camion, a:[px(s.x), py(s.y)], b:[px(c.x), py(c.y)], w};
+  });
+  const recibido = inst.clientes.map(() => 0);
+  const cli = inst.clientes.map((c, j) => {
+    const ci = el('circle', {cx:px(c.x), cy:py(c.y), r:3 + 7 * Math.sqrt(pesoCli[j] / maxW), class:'cliente'}, gC);
+    conTip(ci, () => { const de = env.filter(r => r.cliente === j).map(r => inst.sitios[r.sitio].nombre);
+      return `<b>${c.nombre}</b> · cúmulo ${c.cumulo}<br>pide ${kg(pesoCli[j])}: ` + c.demanda.map((q, k) => q ? `${inst.piezas[k].nombre}×${q}` : '').filter(Boolean).join(' ') + (de.length ? `<br>recibe de: ${de.join(', ')}` : ''); });
+    return ci;
+  });
+  inst.sitios.forEach((s, i) => {
+    const r = el('rect', {x:px(s.x) - 9, y:py(s.y) - 9, width:18, height:18, rx:4, class:'sitio'}, gS); r.style.fill = colSitio(i);
+    const t = el('text', {x:px(s.x), y:py(s.y) - 13, 'text-anchor':'middle'}, gS); t.textContent = s.nombre.replace('Planta ', ''); t.style.fill = 'var(--ink)'; t.style.fontWeight = 650;
+    conTip(r, () => `<b>${s.nombre}</b><br>` + (inst.meta.ronda === 'red' ? 'inventario: ' + s.inventario.map((q, k) => q ? `${inst.piezas[k].nombre}×${q}` : '').filter(Boolean).join(' ')
+      : `lámina $${fmt(s.costo_lamina)} · corte $${fmt(s.costo_corte)}<br>capacidad ${s.capacidad_laminas} láminas`));
+  });
+  $('mapaWrap').innerHTML = ''; $('mapaWrap').appendChild(svg);
+  $('legMapa').innerHTML = inst.sitios.map((s, i) => `<span style="--c:${colSitio(i)}">${s.nombre}</span>`).join('') +
+    `<span style="--c:var(--surface-3)">Cliente (tamaño = peso pedido)</span><span style="--c:var(--critical)">Arco bajo el peso mínimo</span>`;
+  mapa = {arcos, cli, pesoCli, recibido};
+}
+
+/* ===================== Resultado ===================== */
+function dibujarResultado(){
+  const w = $('resWrap'), ev = S.ev, inst = S.inst;
+  if (!ev){ w.innerHTML = '<div class="vacio">Carga una solución</div>'; return; }
+  const kpi = (l, v, s = '') => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  if (!ev.valida){
+    w.innerHTML = `<div class="errores"><b>Solución inválida</b> — puntaje 0<ul>${ev.errores.map(e => `<li>${e}</li>`).join('')}</ul></div>`; return;
+  }
+  const rep = S.sol.meta.objetivo_reportado;
+  const aviso = typeof rep === 'number' && Math.abs(rep - ev.objetivo) > 0.0005 ? `reportado ${cop(rep)} — no coincide` : 'válida';
+  let h = '<div class="kpis">' + kpi('Objetivo (COP)', cop(ev.objetivo), aviso);
+  if (ev.costo_produccion != null) h += kpi('Producción', cop(ev.costo_produccion), `${fmt(ev.laminas)} láminas · ${fmt(ev.cortes)} cortes`) + kpi('Aprovechamiento', fmt(100 * ev.aprovechamiento, 1) + ' %', 'área pedida / área cortada');
+  if (ev.costo_envio != null) h += kpi('Envío', cop(ev.costo_envio), `${ev.num_envios} arcos · ${fmt(ev.peso_total_kg, 0)} kg`) + kpi('Arcos por cliente', fmt(ev.num_envios / inst.clientes.length, 2), 'promedio');
+  h += '</div>';
+  if (ev.costo_produccion != null && ev.costo_envio != null){
+    const fp = ev.costo_produccion / ev.objetivo * 100;
+    h += `<div style="margin-top:10px;font-size:12px;color:var(--ink-2)">Composición del costo</div><div style="display:flex;height:14px;border-radius:4px;overflow:hidden;margin-top:4px"><i style="width:${fp}%;background:var(--s1)" title="producción"></i><i style="width:${100 - fp}%;background:var(--s4)" title="envío"></i></div><div class="leyenda"><span style="--c:var(--s1)">Producción ${fmt(fp, 1)} %</span><span style="--c:var(--s4)">Envío ${fmt(100 - fp, 1)} %</span></div>`;
+  }
+  w.innerHTML = h;
+}
+
+/* ===================== Sitios ===================== */
+let barrasSitio = [];
+function dibujarSitios(){
+  const inst = S.inst, ev = S.ev, w = $('sitiosWrap'); barrasSitio = [];
+  if (!ev || !ev.lamI){ w.innerHTML = '<div class="vacio">Sin solución</div>'; return; }
+  const red = inst.meta.ronda === 'red';
+  let h = '<div class="barras">';
+  inst.sitios.forEach((s, i) => {
+    const usado = red ? ev.envIK[i].reduce((a, b) => a + b, 0) : ev.lamI[i];
+    const tope = red ? s.inventario.reduce((a, b) => a + b, 0) : s.capacidad_laminas;
+    const exceso = usado > tope;
+    h += `<div class="barra"><span>${s.nombre}</span><span class="t"><i id="bs${i}" style="width:0;background:${exceso ? 'var(--critical)' : colSitio(i)}"></i></span><span class="n" id="bn${i}">${usado} / ${tope}</span></div>`;
+    barrasSitio.push({i, usado, tope});
+  });
+  h += '</div>';
+  if (inst.meta.ronda === 'integrado' && ev.valida){
+    const K = inst.piezas.length;
+    h += `<div style="margin-top:12px;font-size:12px;color:var(--ink-2)">Sobrante (producido − enviado)</div><div style="overflow:auto"><table><thead><tr><th>Sitio</th>${inst.piezas.map(p => `<th class="num">${p.nombre}</th>`).join('')}</tr></thead><tbody>` +
+      ev.sobrante.map((v, i) => `<tr><td>${inst.sitios[i].nombre.replace('Planta ', '')}</td>${v.map(q => `<td class="num" style="color:${q ? 'var(--ink)' : 'var(--ink-3)'}">${q}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
+  }
+  w.innerHTML = h;
+}
+
+/* ===================== Patrones ===================== */
+function dibujarPatron(inst, p, ancho){
+  const L = inst.parametros.lamina.ancho, H = inst.parametros.lamina.alto, K = inst.piezas.length;
+  const svg = el('svg', {viewBox:`-20 -20 ${L + 40} ${H + 40}`});
+  el('rect', {x:0, y:0, width:L, height:H, class:'lamina', rx:10}, svg);
+  for (const c of p.colocacion){
+    const r = el('rect', {x:c.x, y:H - c.y - c.alto, width:c.ancho, height:c.alto, class:'pieza'}, svg); r.style.fill = colPieza(c.pieza, K);
+    const pz = inst.piezas[c.pieza];
+    conTip(r, () => `<b>${pz.nombre}</b> ${pz.ancho}×${pz.alto} mm · ${fmt(pz.peso_g / 1000, 2)} kg`);
+    if (c.ancho > 220 && c.alto > 150){ const t = el('text', {x:c.x + c.ancho / 2, y:H - c.y - c.alto / 2 + 30, 'text-anchor':'middle'}, svg); t.textContent = pz.nombre; t.style.fontSize = '90px'; t.style.fill = 'var(--ink)'; t.style.pointerEvents = 'none'; }
+  }
+  for (const [x1, y1, x2, y2] of p.cortes) el('line', {x1, y1:H - y1, x2, y2:H - y2, class:'corte'}, svg);
+  return svg;
+}
+function dibujarPatrones(){
+  const inst = S.inst, ev = S.ev, w = $('patsWrap');
+  if (!inst || inst.meta.ronda === 'red') return;
+  const usados = ev && ev.prodOk ? ev.prodOk.filter(r => r.sitio === S.sitio).sort((a, b) => b.veces - a.veces) : [];
+  if (!usados.length){ w.innerHTML = '<div class="vacio">Este sitio no corta láminas en la solución</div>'; $('legPats').innerHTML = ''; return; }
+  const s = inst.sitios[S.sitio];
+  w.innerHTML = '<div class="pats"></div>'; const g = w.firstChild;
+  for (const r of usados){
+    const p = inst.patrones[r.patron];
+    const d = document.createElement('div'); d.className = 'pat';
+    d.appendChild(dibujarPatron(inst, p));
+    const c = s.costo_lamina + s.costo_corte * p.num_cortes;
+    d.insertAdjacentHTML('beforeend', `<div class="cap"><span><b>P${p.id}</b> × ${r.veces}</span><span>${p.num_cortes} cortes · ${fmt(100 * p.aprovechamiento, 0)} %</span></div><div class="cap"><span>${p.piezas.map((q, k) => q ? `${inst.piezas[k].nombre}×${q}` : '').filter(Boolean).join(' ')}</span><span>${cop(c)}/lám.</span></div>`);
+    g.appendChild(d);
+  }
+  const K = inst.piezas.length;
+  $('legPats').innerHTML = `<span style="--c:${colPieza(0, K)}">${inst.piezas[0].nombre}</span><span style="--c:${colPieza(K - 1, K)}">${inst.piezas[K - 1].nombre} (tono = tipo de pieza)</span><span style="--c:var(--surface-3)">Desperdicio</span><span style="--c:var(--ink-3)">Línea punteada = corte</span>`;
+}
+
+/* ===================== Animación: corte y despacho ===================== */
+function render(){
+  const ev = S.ev, t = S.t; if (!mapa) return;
+  const conProd = S.inst.meta.ronda !== 'red';
+  const fP = conProd ? Math.min(1, t / 0.35) : 1;                       // primero se cortan las láminas
+  const fE = conProd ? Math.max(0, (t - 0.35) / 0.65) : t;              // luego salen los envíos
+  for (const b of barrasSitio){ const e = $('bs' + b.i); if (!e) continue;
+    const f = conProd ? fP : fE; e.style.width = Math.min(100, 100 * f * b.usado / Math.max(1, b.tope)) + '%'; $('bn' + b.i).textContent = `${Math.round(f * b.usado)} / ${b.tope}`; }
+  const N = mapa.arcos.length; const rec = S.inst.clientes.map(() => 0);
+  mapa.arcos.forEach((a, idx) => {
+    const ini = idx / Math.max(1, N) * 0.8, f = Math.max(0, Math.min(1, (fE - ini) / 0.2));
+    const x = a.a[0] + (a.b[0] - a.a[0]) * f, y = a.a[1] + (a.b[1] - a.a[1]) * f;
+    a.ln.setAttribute('x2', x); a.ln.setAttribute('y2', y);
+    a.camion.style.display = f > 0 && f < 1 ? '' : 'none'; a.camion.setAttribute('cx', x); a.camion.setAttribute('cy', y);
+    if (f >= 1) rec[a.r.cliente] += a.w;
+  });
+  mapa.cli.forEach((c, j) => c.classList.toggle('ok', rec[j] > 0 && rec[j] >= mapa.pesoCli[j]));
+  $('slider').value = t;
+  $('fase').textContent = !ev ? '—' : t >= 1 ? 'Despacho completo' : conProd && t < 0.35 ? `Cortando láminas… ${Math.round(fP * (ev.laminas || ev.lamI.reduce((a, b) => a + b, 0)))}` : `Despachando… ${Math.round(fE * N)} / ${N} envíos`;
+}
+let last = null;
+function loop(ts){ if (last == null) last = ts; const dt = (ts - last) / 1000; last = ts;
+  if (S.play){ S.t = Math.min(1, S.t + dt / 12); if (S.t >= 1){ S.play = false; $('btnPlay').textContent = '▶ Reproducir'; } render(); }
+  requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+$('btnPlay').onclick = () => { if (!S.ev) return; if (S.t >= 1) S.t = 0; S.play = !S.play; $('btnPlay').textContent = S.play ? '❚❚ Pausa' : '▶ Reproducir'; };
+$('slider').max = 1; $('slider').oninput = e => { S.t = +e.target.value; S.play = false; $('btnPlay').textContent = '▶ Reproducir'; render(); };
+</script>
+</body>
+</html>
