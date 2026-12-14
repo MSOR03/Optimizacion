@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio · Examen 2 · Programación Lineal Entera Mixta (PLEM)</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']], tags: 'none' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --ink:#1d2330; --muted:#5b6475; --line:#e3e0d8;
+  --accent:#8a1538; --accent-soft:#f6e8ec; --blue:#1f4e79; --blue-soft:#e8f0f8;
+  --green:#1e6b3a; --green-soft:#e7f4ec; --amber:#8a5a00; --amber-soft:#fdf3dd;
+  --red:#a1261b; --red-soft:#fbe9e7; --code:#f3f1ec;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 "Georgia","Iowan Old Style","Palatino Linotype",serif}
+nav#toc{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:#1d2330;color:#e9e6df;padding:22px 18px 40px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav#toc h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#d9a7b5;margin:0 0 12px}
+nav#toc a{color:#e9e6df;text-decoration:none;display:block;padding:3px 6px;border-radius:4px}
+nav#toc a:hover{background:#2e3647}
+nav#toc .sub{padding-left:18px;font-size:13px;color:#bfc5d2}
+main{margin-left:290px;max-width:1020px;padding:36px 48px 120px}
+header.cover{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:28px}
+header.cover h1{font-size:34px;line-height:1.15;margin:0 0 8px;color:var(--accent)}
+header.cover p{margin:4px 0;color:var(--muted)}
+h2{font-size:27px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:64px}
+h3{font-size:21px;color:var(--blue);margin-top:38px}
+h4{font-size:17px;margin-top:26px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+p{margin:10px 0}
+.box{border-radius:8px;padding:14px 18px;margin:16px 0;border-left:5px solid}
+.box > .t{display:block;font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.def{background:var(--blue-soft);border-color:var(--blue)} .def>.t{color:var(--blue)}
+.thm{background:var(--accent-soft);border-color:var(--accent)} .thm>.t{color:var(--accent)}
+.idea{background:var(--green-soft);border-color:var(--green)} .idea>.t{color:var(--green)}
+.warn{background:var(--red-soft);border-color:var(--red)} .warn>.t{color:var(--red)}
+.tip{background:var(--amber-soft);border-color:var(--amber)} .tip>.t{color:var(--amber)}
+.model{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:8px;padding:12px 20px;margin:16px 0;overflow-x:auto}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f0ede6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+td.c,th.c{text-align:center}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+code{font:14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--code);padding:1px 4px;border-radius:3px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:0 16px}
+details summary{cursor:pointer;padding:10px 0;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--blue)}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+details > div{padding-bottom:12px}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps > li{counter-increment:s;position:relative;padding-left:44px;margin:12px 0}
+.steps > li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font:600 14px/30px system-ui,sans-serif;text-align:center}
+.tree,.tree ul{list-style:none;margin:0;padding-left:26px;position:relative}
+.tree{padding-left:0}
+.tree li{position:relative;padding:5px 0 5px 18px}
+.tree ul li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid #9aa3b5}
+.tree ul li:last-child::before{bottom:auto;height:20px}
+.tree ul li::after{content:"";position:absolute;left:0;top:20px;width:14px;border-top:1.5px solid #9aa3b5}
+.node{display:inline-block;border:1.5px solid #9aa3b5;border-radius:6px;padding:4px 10px;background:#fff;font:14px/1.4 system-ui,sans-serif}
+.node.best{border-color:var(--green);background:var(--green-soft)}
+.node.prune{border-color:var(--red);background:var(--red-soft)}
+.node.inc{border-color:var(--amber);background:var(--amber-soft)}
+.pill{display:inline-block;font:600 12px system-ui,sans-serif;padding:1px 8px;border-radius:10px;background:#eee;margin-left:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:1000px){nav#toc{display:none} main{margin-left:0;padding:24px}.grid2{grid-template-columns:1fr}}
+@media print{nav#toc{display:none} main{margin-left:0;max-width:none;padding:0} details{border:none} details>summary{display:none} details>div{display:block} h2{page-break-before:always}}
+.small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav id="toc">
+  <h2>Contenido</h2>
+  <a href="#info">0. Información del examen</a>
+  <a href="#metodo">1. Metodología de modelado</a>
+  <a href="#teoria">2. Teoría de la PLEM</a>
+  <a class="sub" href="#t-def">2.1 Definiciones</a>
+  <a class="sub" href="#t-relax">2.2 Relajación lineal y cotas</a>
+  <a class="sub" href="#t-round">2.3 ¿Por qué no redondear?</a>
+  <a class="sub" href="#t-form">2.4 Formulaciones fuertes y débiles</a>
+  <a class="sub" href="#t-tu">2.5 Redes y soluciones enteras gratis</a>
+  <a class="sub" href="#t-gap">2.6 Gap, cotas, complejidad</a>
+  <a href="#tecnicas">3. Técnicas con variables binarias</a>
+  <a href="#modelos">4. Modelos clásicos (resueltos)</a>
+  <a class="sub" href="#m-mochila">4.1 Mochila</a>
+  <a class="sub" href="#m-presupuesto">4.2 Presupuesto de capital</a>
+  <a class="sub" href="#m-cobertura">4.3 Cubrimiento de conjuntos</a>
+  <a class="sub" href="#m-fijo">4.4 Costo fijo de producción</a>
+  <a class="sub" href="#m-loc">4.5 Localización de plantas</a>
+  <a class="sub" href="#m-transfijo">4.6 Transporte con cargo fijo</a>
+  <a class="sub" href="#m-corte">4.7 Corte por patrones</a>
+  <a class="sub" href="#m-asig">4.8 Asignación</a>
+  <a class="sub" href="#m-turnos">4.9 Turnos de personal</a>
+  <a class="sub" href="#m-sched">4.10 Programación de tareas</a>
+  <a class="sub" href="#m-tsp">4.11 TSP</a>
+  <a class="sub" href="#m-vrp">4.12 VRP</a>
+  <a class="sub" href="#m-lot">4.13 Lotes con preparación</a>
+  <a href="#bb">5. Ramificación y acotamiento</a>
+  <a class="sub" href="#bb-ej1">5.4 Ejemplo 1 paso a paso</a>
+  <a class="sub" href="#bb-ej2">5.5 Ejemplo 2: mochila</a>
+  <a class="sub" href="#bb-cortes">5.7 Planos de corte</a>
+  <a href="#pd">6. Programación dinámica</a>
+  <a href="#soft">7. Software e interpretación</a>
+  <a href="#taller4">8. Modelos del Taller 4</a>
+  <a href="#preguntas">9. Preguntas conceptuales</a>
+  <a href="#ejercicios">10. Ejercicios de modelado</a>
+  <a href="#errores">11. Errores frecuentes y lista de chequeo</a>
+  <a href="#formulario">12. Formulario de una página</a>
+</nav>
+
+<main>
+<header class="cover">
+  <h1>Guía de estudio — Examen 2<br>Programación Lineal Entera Mixta (PLEM)</h1>
+  <p><strong>Optimización (2025971)</strong> · Universidad Nacional de Colombia · 2026-II · Prof. Gustavo A. Bula</p>
+  <p>Notación tomada de las diapositivas y del programa del curso: \(\text{minimizar } z=\sum_{i}\sum_{j} c_{ij}x_{ij}\), «sujeto a», \(i=1,\dots,m\), \(j=1,\dots,n\), \(G=(V,E)\), bloques <em>Definición</em>, <em>Teorema</em>, <em>Idea central</em>, <em>Intuición</em> y pseudocódigo con <em>Entrada/Salida</em>.</p>
+  <p class="small">Todos los ejemplos numéricos de esta guía se resolvieron también con un solver (HiGHS) para confirmar que los resultados son correctos.</p>
+</header>
+
+<!-- ===================================================== -->
+<h2 id="info">0. Información del examen</h2>
+
+<div class="box warn"><span class="t">Revisa la fecha</span>
+El profesor publicó hoy en el Tablón una propuesta: hacer el <strong>Examen 2 en una sola jornada, «miércoles 15 de diciembre» de 1 pm a 3 pm</strong> (el 15 de diciembre de 2026 cae martes). Tú me dijiste lunes de 9 a 11 am. Confirma en Classroom cuál vale. El lunes 14 de 1 pm a 2 pm es la sustentación de los 5 equipos clasificados del Taller 4.
+</div>
+
+<table>
+<tr><th>Aspecto</th><th>Lo que dice el curso</th></tr>
+<tr><td>Qué valida</td><td>Talleres 3 y 4: <strong>optimización en redes</strong> y <strong>programación lineal entera y mixta</strong> (optimización discreta y combinatoria). Vale el 25 % de la nota.</td></tr>
+<tr><td>Estructura (anuncio del profesor)</td><td><strong>50 % parte conceptual + 50 % parte de modelado.</strong> Los 3 primeros grupos del taller ya tienen 4.0 y la parte conceptual les vale 1.0. Los dos grupos siguientes del top 5 tienen 3.0 asegurado y la parte conceptual les vale 2.0.</td></tr>
+<tr><td>Resultados de aprendizaje</td><td><strong>RA5</strong> (sustentar decisiones de modelado y de solución), y además <strong>RA1</strong> (formular modelos con conjuntos, parámetros, variables <em>con unidades</em>, función objetivo, restricciones y supuestos) y <strong>RA2</strong> (aplicar <em>ramificación y acotamiento</em> e identificar qué certifica optimalidad, infactibilidad o no acotamiento).</td></tr>
+<tr><td>Temas del programa (semanas 12 a 15)</td><td>PLEM · Algoritmos de solución: ramificación y acotamiento · Interpretación de resultados y análisis del software · Programación dinámica: mochila y programación de tareas · Optimización combinatoria: modelos equivalentes · (Taller 4: corte, reparto, scheduling, VRP)</td></tr>
+<tr><td>Bibliografía</td><td>[WINSTON] capítulo 9 (programación entera). Taha. Videos MILP de Gurobi (cap. 1, «Why Mixed-Integer Programming»).</td></tr>
+</table>
+
+<div class="box idea"><span class="t">Cómo pregunta el profesor (texto del programa)</span>
+Los exámenes «no repiten el taller ni piden rehacer sus cálculos: indagan por el procedimiento y por las decisiones tomadas». Se pregunta <strong>por qué se escogió un método y no otro</strong>, <strong>qué habría cambiado bajo supuestos distintos</strong>, <strong>cómo se verifica que un resultado es consistente</strong> y <strong>qué significan las cifras para quien decide</strong>. Por eso cada sección de esta guía termina con el «por qué».
+</div>
+
+<h4>Plan de estudio sugerido (tiempo que queda)</h4>
+<ol>
+<li><strong>Bloque 1 (2 h):</strong> secciones 1, 2 y 3. Es la base de todo; la técnica de la sección 3 aparece en casi todos los ejercicios de modelado.</li>
+<li><strong>Bloque 2 (3 h):</strong> sección 4. Escribe cada modelo a mano sin mirar y luego compara.</li>
+<li><strong>Bloque 3 (2 h):</strong> sección 5 (ramificación y acotamiento): rehaz el ejemplo 1 completo en papel. Luego la sección 6 (programación dinámica).</li>
+<li><strong>Bloque 4 (1.5 h):</strong> secciones 7 y 8 (software y Taller 4), y responde en voz alta las preguntas de la sección 9.</li>
+<li><strong>Bloque 5 (1.5 h):</strong> sección 10, ejercicios con tiempo, y repaso del formulario (sección 12).</li>
+</ol>
+
+<!-- ===================================================== -->
+<h2 id="metodo">1. Metodología de modelado (RA1)</h2>
+
+<p>El programa exige que todo modelo se escriba «definiendo de forma explícita <strong>conjuntos, parámetros, variables de decisión con sus unidades, función objetivo y restricciones</strong>, y justificando los <strong>supuestos</strong> que delimitan el alcance del modelo». En el examen de modelado sigue siempre esta plantilla, en este orden:</p>
+
+<ol class="steps">
+<li><strong>Conjuntos (índices).</strong> ¿Sobre qué cosas se repiten las decisiones? Ejemplo: \(I=\{1,\dots,m\}\) orígenes, \(J=\{1,\dots,n\}\) destinos, \(K\) productos, \(T\) periodos. Escribe qué representa cada índice.</li>
+<li><strong>Parámetros (datos conocidos) con unidades.</strong> Ejemplo: \(c_{ij}\) costo por unidad enviada de \(i\) a \(j\) [COP/unidad]; \(s_i\) oferta de \(i\) [unidades]; \(d_j\) demanda de \(j\) [unidades]; \(f_i\) costo fijo de abrir \(i\) [COP].</li>
+<li><strong>Variables de decisión con unidades y dominio.</strong> Ejemplo: \(x_{ij}\ge 0\) unidades enviadas de \(i\) a \(j\) [unidades]; \(y_i\in\{0,1\}\): \(y_i=1\) si se abre la planta \(i\), 0 si no. <em>Siempre escribe el significado de cuando vale 1 y cuando vale 0.</em></li>
+<li><strong>Función objetivo.</strong> «minimizar \(z=\dots\)» o «maximizar \(z=\dots\)», con unidades (COP, horas, etc.). Revisa que cada término tenga las mismas unidades.</li>
+<li><strong>Restricciones, cada una con su nombre y su cuantificador.</strong> Ejemplo: \(\sum_{j=1}^{n}x_{ij}\le s_i\quad i=1,\dots,m\) (restricciones de suministro). Nunca olvides el «para todo» (\(\forall\)).</li>
+<li><strong>Naturaleza de las variables.</strong> \(x_{ij}\ge 0\), \(x_{ij}\in\mathbb{Z}_+\), \(y_i\in\{0,1\}\).</li>
+<li><strong>Supuestos.</strong> Ejemplo: costos lineales, demanda determinista, se permite partir un envío entre varios orígenes, no hay inventario inicial, etc.</li>
+</ol>
+
+<div class="box tip"><span class="t">Verificación independiente del software (RA3)</span>
+Después de resolver (o de escribir) el modelo, verifica:
+<ul>
+<li><strong>Consistencia de unidades:</strong> cada término de una suma tiene la misma unidad; por ejemplo, tarifa [COP/kg] × peso [kg] = COP.</li>
+<li><strong>Factibilidad de la solución reportada:</strong> reemplaza la solución en cada restricción.</li>
+<li><strong>Casos límite:</strong> si la demanda es 0, ¿la solución da 0? Si el costo fijo es 0, ¿el modelo se reduce al modelo continuo? Si la capacidad es enorme, ¿se abre una sola planta?</li>
+<li><strong>Cotas:</strong> en minimización, \(z_{\text{relajación}}\le z^*\le z_{\text{factible}}\).</li>
+</ul>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="teoria">2. Teoría de la PLEM</h2>
+
+<h3 id="t-def">2.1 Definiciones</h3>
+
+<div class="box def"><span class="t">Definición — Programa lineal entero mixto (PLEM / MILP)</span>
+Es un programa lineal en el que <strong>algunas</strong> variables deben tomar valores enteros:
+\[
+\begin{aligned}
+\text{minimizar } z &= c^{\top}x + h^{\top}y\\
+\text{sujeto a } \quad & Ax + Gy \le b\\
+& x\in\mathbb{Z}^{n}_{+},\quad y\in\mathbb{R}^{p}_{+}
+\end{aligned}
+\]
+<ul>
+<li><strong>PE pura</strong> (programación entera pura): todas las variables son enteras.</li>
+<li><strong>PE binaria (0-1)</strong>: todas las variables son \(\{0,1\}\).</li>
+<li><strong>PLEM</strong>: unas son enteras (o binarias) y otras continuas.</li>
+</ul>
+</div>
+
+<div class="box idea"><span class="t">Idea central</span>
+Las variables enteras permiten modelar lo que la programación lineal no puede: <strong>decisiones indivisibles</strong> (cuántos camiones, cuántas láminas), <strong>decisiones sí/no</strong> (abrir o no una planta, usar o no un arco), <strong>lógica</strong> (si pasa A, entonces B), <strong>costos fijos</strong>, <strong>disyunciones</strong> (una tarea va antes o después de otra) y <strong>secuencias</strong> (rutas, programación de tareas).
+</div>
+
+<p>¿Cuándo hace falta declarar una variable entera? Cuando su valor es pequeño y la fracción importa (2.4 aviones no tiene sentido y redondear cambia mucho el costo). Si la variable es grande (por ejemplo 10 342.6 tornillos), redondear casi no cambia nada y basta con PL. Esta es una pregunta típica del examen.</p>
+
+<h3 id="t-relax">2.2 Relajación lineal y cotas</h3>
+
+<div class="box def"><span class="t">Definición — Relajación lineal (PL relajado)</span>
+Es el mismo problema pero <strong>quitando las condiciones de integralidad</strong>: \(x\in\mathbb{Z}_+\) se cambia por \(x\ge 0\) y \(y\in\{0,1\}\) por \(0\le y\le 1\). La región factible del PE está contenida en la del PL relajado: \(S_{PE}\subseteq S_{PL}\).
+</div>
+
+<div class="box thm"><span class="t">Teorema — Cota de la relajación</span>
+Como \(S_{PE}\subseteq S_{PL}\), optimizar sobre un conjunto más grande nunca da un valor peor:
+<ul>
+<li>En <strong>maximización</strong>: \(z^*_{PE}\le z^*_{PL}\). La relajación da una <strong>cota superior</strong>.</li>
+<li>En <strong>minimización</strong>: \(z^*_{PE}\ge z^*_{PL}\). La relajación da una <strong>cota inferior</strong>.</li>
+</ul>
+Además:
+<ol>
+<li>Si la solución óptima del PL relajado ya es entera, <strong>es óptima para el PE</strong>.</li>
+<li>Si el PL relajado es infactible, el PE es infactible.</li>
+<li>Cualquier solución entera factible da la cota del otro lado (en maximización, una cota inferior).</li>
+</ol>
+</div>
+
+<p><strong>Intuición:</strong> el PE es el PL con más restricciones. Más restricciones nunca mejoran el óptimo. Este es el fundamento de la ramificación y acotamiento (sección 5).</p>
+
+<div class="box warn"><span class="t">Cuidado</span>
+Que el PL relajado sea <em>no acotado</em> no implica que el PE lo sea (con datos racionales sí ocurre que, si el PE es factible, también es no acotado; pero el PE podría ser infactible). En el examen basta decir: «el PL relajado no acotado no certifica nada sobre el PE salvo que exista una solución entera factible».
+</div>
+
+<h3 id="t-round">2.3 ¿Por qué no basta con redondear la solución del PL?</h3>
+
+<p>Ejemplo (verificado con solver):</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{maximizar } z &= 21x_1 + 11x_2\\
+\text{sujeto a } \quad & 7x_1 + 4x_2 \le 13\\
+& x_1,x_2\ge 0 \text{ y enteras}
+\end{aligned}
+\]
+</div>
+<ol>
+<li><strong>PL relajado:</strong> la razón beneficio/consumo es \(21/7=3\) para \(x_1\) y \(11/4=2.75\) para \(x_2\). Conviene llenar con \(x_1\): \(x_1=13/7\approx1.857\), \(x_2=0\), \(z=39\).</li>
+<li><strong>Redondear hacia arriba:</strong> \((2,0)\) usa \(14>13\): <strong>infactible</strong>.</li>
+<li><strong>Redondear hacia abajo:</strong> \((1,0)\) da \(z=21\). Factible pero malo.</li>
+<li><strong>Óptimo entero real:</strong> \((0,3)\): \(4\cdot3=12\le13\), \(z=33\). Está lejos del punto redondeado.</li>
+</ol>
+<p><strong>Conclusiones para el examen:</strong> (a) redondear puede dar soluciones infactibles; (b) aunque dé una factible, puede estar muy lejos del óptimo; (c) el óptimo entero puede no estar «cerca» del óptimo del PL; (d) con variables binarias redondear casi nunca tiene sentido (¿abrir 0.5 plantas?).</p>
+
+<h3 id="t-form">2.4 Formulaciones fuertes y débiles (modelos equivalentes)</h3>
+
+<div class="box def"><span class="t">Definición — Formulación y envolvente convexa</span>
+Un mismo conjunto de soluciones enteras \(X\) puede describirse con muchos poliedros distintos \(P\) tales que \(X=P\cap\mathbb{Z}^n\). Cada \(P\) es una <strong>formulación</strong>. La mejor formulación posible es la <strong>envolvente convexa</strong> \(\text{conv}(X)\): si se resuelve el PL sobre ella, el óptimo es entero.<br>
+Si \(P_1\subseteq P_2\), se dice que \(P_1\) es una formulación <strong>más fuerte (más ajustada)</strong> que \(P_2\).
+</div>
+
+<div class="box idea"><span class="t">Por qué importa (pregunta típica)</span>
+Dos modelos «equivalentes» tienen las mismas soluciones enteras, pero la formulación más fuerte tiene una relajación lineal más cercana al óptimo entero. Eso da <strong>mejores cotas</strong>, hace que la ramificación y acotamiento <strong>pode más nodos</strong> y que el solver termine mucho antes. Ejemplo numérico en la sección <a href="#m-loc">4.5</a>: la formulación débil tiene cota 212.5 y la fuerte 311, que ya es el óptimo.
+</div>
+
+<p>Maneras de fortalecer un modelo:</p>
+<ul>
+<li>Usar la \(M\) más pequeña válida (ver 3.12).</li>
+<li>Desagregar restricciones: \(x_{ij}\le y_i\ \forall i,j\) en lugar de \(\sum_j x_{ij}\le n\,y_i\).</li>
+<li>Agregar desigualdades válidas (cortes): restricciones que cumplen todas las soluciones enteras pero eliminan soluciones fraccionarias. Ejemplo: desigualdades de cobertura para la mochila (sección 5.7).</li>
+<li>Romper simetrías: si hay \(K\) camiones idénticos, exigir \(y_1\ge y_2\ge\dots\ge y_K\).</li>
+</ul>
+
+<h3 id="t-tu">2.5 Redes: soluciones enteras sin ramificar</h3>
+
+<div class="box thm"><span class="t">Teorema — Integralidad de los problemas de red</span>
+La matriz de restricciones del problema de flujo de costo mínimo (matriz de incidencia nodo-arco) es <strong>totalmente unimodular</strong>: todo determinante de una submatriz cuadrada vale \(-1\), \(0\) o \(1\). Por eso, si las ofertas, demandas \(b(v)\) y capacidades \(c(e)\) son enteras, <strong>toda solución básica factible es entera</strong>, y el Simplex (o el Simplex de redes) entrega directamente un óptimo entero.
+</div>
+
+<p>Por la jerarquía vista en clase (Programación Lineal ⊃ Flujo de Costo Mínimo ⊃ Transporte ⊃ Asignación), el <strong>transporte</strong>, la <strong>asignación</strong>, la <strong>ruta más corta</strong> y el <strong>flujo máximo</strong> con datos enteros no necesitan declarar variables enteras. Por eso en la asignación se escribe \(x_{ij}\ge0\) y aun así sale \(x_{ij}\in\{0,1\}\).</p>
+
+<div class="box warn"><span class="t">Pero en cuanto se agrega…</span>
+…un <strong>costo fijo</strong>, un <strong>lote mínimo</strong>, un <strong>peso mínimo por arco</strong> (como en el Taller 4), una <strong>restricción lateral</strong> que no es de red o una <strong>eliminación de subtours</strong>, se pierde la unimodularidad total y sí hacen falta variables enteras y ramificación y acotamiento.
+</div>
+
+<h3 id="t-gap">2.6 Gap, cotas y complejidad</h3>
+
+<div class="box def"><span class="t">Definición — Cota primal, cota dual y gap</span>
+En minimización:
+<ul>
+<li><strong>Cota primal (incumbente):</strong> \(z_P\) = costo de la mejor solución entera encontrada. Es una cota <em>superior</em> del óptimo.</li>
+<li><strong>Cota dual (mejor cota):</strong> \(z_D\) = el menor valor de la relajación entre los nodos que siguen abiertos. Es una cota <em>inferior</em> del óptimo.</li>
+<li><strong>Gap relativo</strong> (definición de Gurobi): \(\displaystyle \text{gap}=\frac{|z_P-z_D|}{|z_P|}\).</li>
+</ul>
+Siempre \(z_D\le z^*\le z_P\). Si el gap es 0, la solución es óptima (certificado de optimalidad). Si el gap es 2.44 %, la solución está <strong>como mucho</strong> a 2.44 % del óptimo, aunque puede ser incluso óptima.
+</div>
+
+<div class="box thm"><span class="t">Complejidad</span>
+La programación entera es <strong>NP-difícil</strong>: no se conoce un algoritmo polinomial. Con \(n\) variables binarias hay \(2^n\) combinaciones (con \(n=50\) son unas \(10^{15}\)), así que enumerar todo es imposible. La PL, en cambio, se resuelve en tiempo polinomial (puntos interiores) y el Simplex es muy rápido en la práctica. Esto explica por qué en el Taller 4 «ningún solver exacto alcanza a demostrar el óptimo en el tiempo de la ronda».
+</div>
+
+<!-- ===================================================== -->
+<h2 id="tecnicas">3. Técnicas de formulación con variables binarias</h2>
+
+<p>Esta sección es la caja de herramientas de la parte de modelado. En cada técnica: la idea, la formulación y por qué funciona (revisando los casos \(y=0\) y \(y=1\)).</p>
+
+<h3>3.1 Decisión sí/no</h3>
+<p>\(y_j=1\) si se ejecuta el proyecto (se abre la planta, se usa el arco…) \(j\); \(y_j=0\) si no. El costo o beneficio entra como \(c_j y_j\) y el recurso como \(a_j y_j\).</p>
+
+<h3>3.2 Restricciones lógicas entre binarias</h3>
+<table>
+<tr><th>Condición lógica</th><th>Restricción lineal</th><th>Comprobación</th></tr>
+<tr><td>A lo sumo \(k\) de los proyectos</td><td>\(\sum_j y_j\le k\)</td><td></td></tr>
+<tr><td>Al menos \(k\) de los proyectos</td><td>\(\sum_j y_j\ge k\)</td><td></td></tr>
+<tr><td>Exactamente \(k\)</td><td>\(\sum_j y_j= k\)</td><td></td></tr>
+<tr><td>Mutuamente excluyentes (1 y 2 no a la vez)</td><td>\(y_1+y_2\le 1\)</td><td>(1,1) queda prohibido</td></tr>
+<tr><td>Si se hace 1, entonces se hace 2 (1 ⇒ 2)</td><td>\(y_1\le y_2\)</td><td>\(y_1=1\Rightarrow y_2\ge1\); \(y_1=0\) no obliga nada</td></tr>
+<tr><td>1 si y solo si 2</td><td>\(y_1=y_2\)</td><td></td></tr>
+<tr><td>Si se hace 1 no se hace 2</td><td>\(y_1+y_2\le1\)</td><td>igual a excluyentes</td></tr>
+<tr><td>Si se hacen 1 y 2, entonces 3</td><td>\(y_1+y_2-1\le y_3\)</td><td>solo con (1,1) se obliga \(y_3=1\)</td></tr>
+<tr><td>Si se hace 3, deben hacerse 1 y 2</td><td>\(y_3\le y_1,\ y_3\le y_2\)</td><td></td></tr>
+<tr><td>Si se hace 3, debe hacerse 1 o 2</td><td>\(y_3\le y_1+y_2\)</td><td></td></tr>
+</table>
+
+<h3>3.3 Costo fijo (cargo fijo)</h3>
+<p>El costo de producir \(x\) unidades es \(C(x)=0\) si \(x=0\) y \(C(x)=f+c\,x\) si \(x>0\). No es lineal (salta en 0). Se modela con una binaria de activación:</p>
+<div class="model">
+\[
+\text{minimizar } \dots + f\,y + c\,x \qquad \text{sujeto a } \quad x\le M\,y,\quad x\ge0,\quad y\in\{0,1\}
+\]
+</div>
+<ul>
+<li>Si \(x>0\), la restricción obliga a \(y=1\) y se paga \(f\).</li>
+<li>Si \(x=0\), \(y\) puede valer 0 o 1, pero como se minimiza y \(f>0\), el solver elige \(y=0\).</li>
+<li>\(M\) debe ser una cota superior válida de \(x\) (capacidad, demanda, recurso disponible). Mientras más pequeña, mejor (3.12).</li>
+</ul>
+
+<h3>3.4 Lote mínimo (variable semicontinua)</h3>
+<p>«Si se produce (o se envía), debe ser al menos \(L\) y como máximo \(U\)»: \(x=0\) o \(L\le x\le U\).</p>
+<div class="model">\[ L\,y\le x\le U\,y,\qquad y\in\{0,1\} \]</div>
+<p>Con \(y=0\): \(0\le x\le0\Rightarrow x=0\). Con \(y=1\): \(L\le x\le U\). Es exactamente el «peso mínimo por envío» del Taller 4: \(W_{\min}\,z_{ij}\le\sum_k w_k\,y_{ijk}\le U_{ij}\,z_{ij}\).</p>
+
+<h3>3.5 Restricciones disyuntivas (una u otra)</h3>
+<p>Se debe cumplir <em>al menos una</em> de \(f(x)\le0\) o \(g(x)\le0\) (Winston, cap. 9):</p>
+<div class="model">\[ f(x)\le M\,y,\qquad g(x)\le M\,(1-y),\qquad y\in\{0,1\} \]</div>
+<p>Con \(y=0\) se exige \(f(x)\le0\) y \(g\) queda libre (\(\le M\)). Con \(y=1\) se exige \(g(x)\le0\) y \(f\) queda libre. \(M\) debe ser mayor que el valor máximo que pueden tomar \(f\) y \(g\) en la región.</p>
+<p><strong>Ejemplo clásico:</strong> en una máquina, la tarea \(j\) va antes que \(k\) <em>o</em> \(k\) antes que \(j\): \(s_j+p_j\le s_k+M(1-y_{jk})\) y \(s_k+p_k\le s_j+M\,y_{jk}\).</p>
+
+<h3>3.6 Al menos \(k\) de \(m\) restricciones</h3>
+<div class="model">\[ g_i(x)\le b_i + M\,(1-y_i)\quad i=1,\dots,m,\qquad \sum_{i=1}^{m}y_i\ge k,\qquad y_i\in\{0,1\} \]</div>
+<p>\(y_i=1\) significa «la restricción \(i\) se hace cumplir».</p>
+
+<h3>3.7 Si-entonces entre restricciones</h3>
+<p>«Si \(f(x)>0\) entonces \(g(x)\ge0\)» (Winston):</p>
+<div class="model">\[ -g(x)\le M\,y,\qquad f(x)\le M\,(1-y),\qquad y\in\{0,1\} \]</div>
+<p>Si \(f(x)>0\), la segunda restricción obliga \(1-y>0\), es decir \(y=0\), y la primera queda \(-g(x)\le0\iff g(x)\ge0\). Si \(f(x)\le0\), se puede tomar \(y=1\) y \(g\) queda libre.</p>
+<p>Caso frecuente: «si se produce el producto 1 (\(x_1>0\)), entonces se debe producir al menos 10 del producto 2»: \(x_1\le M\,y\), \(x_2\ge10\,y\).</p>
+
+<h3>3.8 Variable que toma valores de un conjunto discreto</h3>
+<p>\(x\in\{v_1,v_2,\dots,v_K\}\) (por ejemplo, tamaños comerciales de tanque 100, 250, 500 L):</p>
+<div class="model">\[ x=\sum_{k=1}^{K}v_k\,\delta_k,\qquad \sum_{k=1}^{K}\delta_k=1,\qquad \delta_k\in\{0,1\} \]</div>
+
+<h3>3.9 Linealización de productos</h3>
+<p><strong>Producto de dos binarias</strong> \(w=y_1y_2\):</p>
+<div class="model">\[ w\le y_1,\qquad w\le y_2,\qquad w\ge y_1+y_2-1,\qquad w\ge0 \]</div>
+<p>Revisa los cuatro casos: solo con \(y_1=y_2=1\) se obliga \(w\ge1\); en los demás, \(w\le0\).</p>
+<p><strong>Binaria por continua</strong> \(w=y\,x\) con \(0\le x\le U\):</p>
+<div class="model">\[ w\le U\,y,\qquad w\le x,\qquad w\ge x-U(1-y),\qquad w\ge0 \]</div>
+<p>Con \(y=0\): \(w=0\). Con \(y=1\): \(x\le w\le x\Rightarrow w=x\).</p>
+
+<h3>3.10 Función lineal por tramos (economías de escala, descuentos)</h3>
+<p>Sea \(f(x)\) lineal por tramos con puntos de quiebre \(b_0\lt b_1\lt\dots\lt b_K\). Formulación con pesos \(\lambda\):</p>
+<div class="model">
+\[
+\begin{aligned}
+x&=\sum_{k=0}^{K}\lambda_k b_k,\qquad f(x)=\sum_{k=0}^{K}\lambda_k f(b_k),\qquad \sum_{k=0}^{K}\lambda_k=1,\quad \lambda_k\ge0\\
+\lambda_0&\le z_1,\quad \lambda_k\le z_k+z_{k+1}\ (k=1,\dots,K-1),\quad \lambda_K\le z_K,\qquad \sum_{k=1}^{K}z_k=1,\quad z_k\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p>\(z_k=1\) indica que \(x\) está en el tramo \([b_{k-1},b_k]\): solo pueden ser positivos dos \(\lambda\) consecutivos. <strong>Si la función es convexa y se minimiza</strong> (o cóncava y se maximiza) no hacen falta binarias: la PL escoge sola los tramos en orden. Las binarias son necesarias en casos como descuentos por volumen en minimización de costos (función cóncava).</p>
+
+<h3>3.11 Objetivos min-max y valor absoluto (sin binarias)</h3>
+<ul>
+<li><strong>Minimizar el máximo</strong> (makespan, carga máxima): minimizar \(C\) sujeto a \(C\ge g_i(x)\ \forall i\).</li>
+<li><strong>Valor absoluto en el objetivo de minimización:</strong> \(|e|\to e^++e^-\) con \(e=e^+-e^-\), \(e^\pm\ge0\).</li>
+</ul>
+
+<h3>3.12 ¿Cómo escoger \(M\)?</h3>
+<div class="box warn"><span class="t">La «M grande» no debe ser «enorme»</span>
+<ul>
+<li>\(M\) debe ser <strong>válida</strong>: no puede eliminar soluciones factibles. Si \(M\) es menor que el valor real que puede tomar \(x\), cortas soluciones legítimas.</li>
+<li>\(M\) debe ser <strong>lo más pequeña posible</strong>: con \(M=10^9\) la relajación permite \(y=x/M\approx0\) y casi no paga el costo fijo. La cota queda muy débil, el árbol crece y aparecen problemas numéricos (tolerancias del solver: \(y=10^{-7}\) se considera «entero»).</li>
+<li>Usa datos del problema: \(M=\min(\text{capacidad}_i,\ \text{demanda}_j)\) para un envío; \(M=\sum_j p_j\) (horizonte) en scheduling; \(M_{ij}=\min(s_i,d_j)\) en transporte.</li>
+</ul>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="modelos">4. Modelos clásicos de PLEM (completos y resueltos)</h2>
+
+<h3 id="m-mochila">4.1 Problema de la mochila (0-1)</h3>
+<p><strong>Enunciado:</strong> hay \(n\) objetos; el objeto \(j\) pesa \(a_j\) y vale \(c_j\). La mochila soporta \(b\). ¿Qué objetos llevar para maximizar el valor?</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{maximizar } z&=\sum_{j=1}^{n}c_j x_j\\
+\text{sujeto a }\quad &\sum_{j=1}^{n}a_j x_j\le b\\
+&x_j\in\{0,1\}\quad j=1,\dots,n
+\end{aligned}
+\]
+</div>
+<ul>
+<li>\(x_j=1\) si se lleva el objeto \(j\); 0 si no.</li>
+<li><strong>Relajación lineal:</strong> se resuelve con la regla voraz: ordenar por \(c_j/a_j\) de mayor a menor, meter objetos completos y el último fraccionado. Es la base del ejemplo 2 de ramificación y acotamiento (5.5).</li>
+<li><strong>Variantes:</strong> mochila acotada (\(x_j\in\{0,\dots,u_j\}\)), mochila entera (\(x_j\in\mathbb{Z}_+\)), mochila múltiple (varias mochilas: \(x_{jk}\), \(\sum_k x_{jk}\le1\)), multidimensional (varias restricciones de recurso: peso y volumen).</li>
+<li>También se resuelve con programación dinámica (sección 6).</li>
+</ul>
+<p><strong>Ejemplo usado en la guía:</strong> \(c=(16,22,12,8)\), \(a=(5,7,4,3)\), \(b=14\). Óptimo: \(x=(0,1,1,1)\), \(z=42\). La relajación da 44 con \(x=(1,1,0.5,0)\).</p>
+
+<h3 id="m-presupuesto">4.2 Presupuesto de capital (selección de proyectos)</h3>
+<p><strong>Enunciado:</strong> proyectos \(j=1,\dots,n\) con valor presente neto \(c_j\) y desembolso \(a_{tj}\) en el periodo \(t\); presupuesto \(b_t\) por periodo.</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{maximizar } z&=\sum_{j=1}^{n}c_jx_j\\
+\text{sujeto a }\quad &\sum_{j=1}^{n}a_{tj}x_j\le b_t\quad t=1,\dots,T \quad\text{(presupuesto)}\\
+&x_1+x_2\le1 \quad\text{(1 y 2 excluyentes)}\\
+&x_3\le x_4\quad\text{(3 solo si 4)}\\
+&x_5+x_6+x_7\ge 1\quad\text{(al menos uno de ellos)}\\
+&x_j\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p>Es una mochila multidimensional con restricciones lógicas de la tabla 3.2.</p>
+
+<h3 id="m-cobertura">4.3 Cubrimiento de conjuntos (set covering)</h3>
+<p><strong>Enunciado (Winston, estaciones de bomberos):</strong> 6 ciudades. Se quiere construir el menor número de estaciones de modo que toda ciudad quede a 15 minutos o menos de alguna estación. Tiempos de viaje (min):</p>
+<table>
+<tr><th></th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr>
+<tr><th>1</th><td class="c">0</td><td class="c">10</td><td class="c">20</td><td class="c">30</td><td class="c">30</td><td class="c">20</td></tr>
+<tr><th>2</th><td class="c">10</td><td class="c">0</td><td class="c">25</td><td class="c">35</td><td class="c">20</td><td class="c">10</td></tr>
+<tr><th>3</th><td class="c">20</td><td class="c">25</td><td class="c">0</td><td class="c">15</td><td class="c">30</td><td class="c">20</td></tr>
+<tr><th>4</th><td class="c">30</td><td class="c">35</td><td class="c">15</td><td class="c">0</td><td class="c">15</td><td class="c">25</td></tr>
+<tr><th>5</th><td class="c">30</td><td class="c">20</td><td class="c">30</td><td class="c">15</td><td class="c">0</td><td class="c">14</td></tr>
+<tr><th>6</th><td class="c">20</td><td class="c">10</td><td class="c">20</td><td class="c">25</td><td class="c">14</td><td class="c">0</td></tr>
+</table>
+<ol class="steps">
+<li><strong>Conjuntos:</strong> \(I=J=\{1,\dots,6\}\) (sitios posibles = ciudades).</li>
+<li><strong>Parámetro derivado:</strong> \(a_{ij}=1\) si \(t_{ij}\le15\). Ciudad 1 la cubren \(\{1,2\}\); 2: \(\{1,2,6\}\); 3: \(\{3,4\}\); 4: \(\{3,4,5\}\); 5: \(\{4,5,6\}\); 6: \(\{2,5,6\}\).</li>
+<li><strong>Variable:</strong> \(x_i=1\) si se construye una estación en \(i\).</li>
+<li><strong>Modelo:</strong>
+\[
+\begin{aligned}
+\text{minimizar } z&=x_1+x_2+x_3+x_4+x_5+x_6\\
+\text{sujeto a }\quad &x_1+x_2\ge1 &&\text{(ciudad 1)}\\
+&x_1+x_2+x_6\ge1&&\text{(ciudad 2)}\\
+&x_3+x_4\ge1&&\text{(ciudad 3)}\\
+&x_3+x_4+x_5\ge1&&\text{(ciudad 4)}\\
+&x_4+x_5+x_6\ge1&&\text{(ciudad 5)}\\
+&x_2+x_5+x_6\ge1&&\text{(ciudad 6)}\\
+&x_i\in\{0,1\}
+\end{aligned}
+\]</li>
+<li><strong>Solución:</strong> \(x_2=x_4=1\), \(z=2\). La ciudad 2 cubre 1, 2 y 6; la ciudad 4 cubre 3, 4 y 5.</li>
+</ol>
+<p><strong>Familia:</strong> cubrimiento (\(\ge1\): cada elemento cubierto al menos una vez), <strong>empaquetamiento</strong> (\(\le1\): a lo sumo una vez), <strong>partición</strong> (\(=1\): exactamente una vez; por ejemplo asignar cada cliente a exactamente una ruta). <strong>Cobertura máxima:</strong> con \(p\) estaciones, maximizar la población cubierta: \(\max\sum_j h_j u_j\), \(u_j\le\sum_i a_{ij}x_i\), \(\sum_i x_i=p\).</p>
+
+<h3 id="m-fijo">4.4 Producción con costo fijo (Winston, Gandhi)</h3>
+<p><strong>Enunciado:</strong> se fabrican camisas (1), shorts (2) y pantalones (3). Para fabricar cada tipo hay que alquilar su maquinaria: 200, 150 y 100 dólares por semana. Horas de trabajo por unidad 3, 2, 6 (150 h disponibles); tela por unidad 4, 3, 4 yd² (160 yd² disponibles). Ganancia unitaria (precio − costo variable) 6, 4, 7.</p>
+<ol class="steps">
+<li><strong>Variables:</strong> \(x_i\in\mathbb{Z}_+\) unidades del tipo \(i\) por semana; \(y_i=1\) si se alquila la maquinaria del tipo \(i\).</li>
+<li><strong>Cotas para \(M\):</strong> \(M_i\) = máximo que se podría producir de \(i\): camisas \(\min(150/3,160/4)=40\); shorts \(\min(150/2,160/3)=53.3\to53\); pantalones \(\min(150/6,160/4)=25\).</li>
+<li><strong>Modelo:</strong>
+\[
+\begin{aligned}
+\text{maximizar } z&=6x_1+4x_2+7x_3-200y_1-150y_2-100y_3\\
+\text{sujeto a }\quad &3x_1+2x_2+6x_3\le150 &&\text{(horas)}\\
+&4x_1+3x_2+4x_3\le160 &&\text{(tela)}\\
+&x_1\le40y_1,\quad x_2\le53y_2,\quad x_3\le25y_3 &&\text{(activación)}\\
+&x_i\in\mathbb{Z}_+,\ y_i\in\{0,1\}
+\end{aligned}
+\]</li>
+<li><strong>Solución óptima:</strong> \(x_3=25\), \(y_3=1\), los demás en 0; \(z=7(25)-100=75\) dólares por semana.</li>
+<li><strong>Interpretación:</strong> solo se alquila la maquinaria de pantalones; los costos fijos de camisas y shorts no se recuperan con lo que queda de recursos.</li>
+</ol>
+
+<h3 id="m-loc">4.5 Localización de plantas con costo fijo (débil vs. fuerte)</h3>
+<p><strong>Enunciado:</strong> plantas candidatas \(i=1,\dots,m\) con costo fijo de apertura \(f_i\); clientes \(j=1,\dots,n\) con demanda \(d_j\); costo unitario de atender \(c_{ij}\). Variable \(x_{ij}\in[0,1]\): fracción de la demanda de \(j\) atendida desde \(i\); \(y_i=1\) si se abre \(i\).</p>
+<div class="grid2">
+<div class="model">
+<strong>Formulación débil (agregada)</strong>
+\[
+\begin{aligned}
+\min\ z&=\sum_i f_iy_i+\sum_i\sum_j c_{ij}d_jx_{ij}\\
+\text{s.a. }&\sum_i x_{ij}=1\quad\forall j\\
+&\sum_j x_{ij}\le n\,y_i\quad\forall i\\
+&0\le x_{ij}\le1,\ y_i\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<div class="model">
+<strong>Formulación fuerte (desagregada)</strong>
+\[
+\begin{aligned}
+\min\ z&=\sum_i f_iy_i+\sum_i\sum_j c_{ij}d_jx_{ij}\\
+\text{s.a. }&\sum_i x_{ij}=1\quad\forall j\\
+&x_{ij}\le y_i\quad\forall i,j\\
+&0\le x_{ij}\le1,\ y_i\in\{0,1\}
+\end{aligned}
+\]
+</div>
+</div>
+<p><strong>Ejemplo numérico (resuelto con solver):</strong> 3 plantas con \(f=(100,120,90)\); 4 clientes con \(d=(10,15,8,12)\); costos \(c_{ij}\):</p>
+<table>
+<tr><th>\(c_{ij}\)</th><th class="c">Cliente 1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th></tr>
+<tr><th>Planta 1</th><td class="c">2</td><td class="c">4</td><td class="c">6</td><td class="c">8</td></tr>
+<tr><th>Planta 2</th><td class="c">7</td><td class="c">3</td><td class="c">2</td><td class="c">5</td></tr>
+<tr><th>Planta 3</th><td class="c">9</td><td class="c">6</td><td class="c">4</td><td class="c">2</td></tr>
+</table>
+<table>
+<tr><th>Formulación</th><th>Valor de la relajación lineal</th><th>\(y\) en la relajación</th><th>Óptimo entero</th></tr>
+<tr><td>Débil</td><td>212.5</td><td>(0.25, 0.5, 0.25)</td><td rowspan="2">311 (abrir solo la planta 2)</td></tr>
+<tr><td>Fuerte</td><td><strong>311</strong></td><td>(0, 1, 0), ya entera</td></tr>
+</table>
+<p>Verificación de 311: \(120+7(10)+3(15)+2(8)+5(12)=120+70+45+16+60=311\). Con la formulación fuerte el PL relajado ya da el óptimo (gap 0 en la raíz). Con la débil el gap inicial es \((311-212.5)/311\approx31.7\%\) y el solver tiene que ramificar. <strong>Ambos modelos son equivalentes</strong> (mismas soluciones enteras), pero no igual de buenos.</p>
+<p><strong>Variante con capacidad (CFLP):</strong> se agrega \(\sum_j d_jx_{ij}\le K_i\,y_i\ \forall i\) (y se conserva \(x_{ij}\le y_i\) porque fortalece).</p>
+
+<h3 id="m-transfijo">4.6 Transporte con cargo fijo y lote mínimo</h3>
+<p>Es el modelo de transporte de clase más una binaria por arco. Es la base del Taller 4 (arcos planta → cliente con peso mínimo).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{i=1}^{m}\sum_{j=1}^{n}\left(c_{ij}x_{ij}+K_{ij}y_{ij}\right)\\
+\text{sujeto a }\quad&\sum_{j=1}^{n}x_{ij}\le s_i&&i=1,\dots,m\ \text{(suministro)}\\
+&\sum_{i=1}^{m}x_{ij}= d_j&&j=1,\dots,n\ \text{(demanda)}\\
+&x_{ij}\le \min(s_i,d_j)\,y_{ij}&&\forall i,j\ \text{(activación, M ajustada)}\\
+&x_{ij}\ge L\,y_{ij}&&\forall i,j\ \text{(lote mínimo)}\\
+&x_{ij}\in\mathbb{Z}_+,\ y_{ij}\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p><strong>Ejemplo (resuelto con solver):</strong> \(s=(50,40)\), \(d=(30,25,20)\).</p>
+<table>
+<tr><th></th><th colspan="3" class="c">\(c_{ij}\) (por unidad)</th><th colspan="3" class="c">\(K_{ij}\) (fijo por usar el arco)</th></tr>
+<tr><th></th><th class="c">D1</th><th class="c">D2</th><th class="c">D3</th><th class="c">D1</th><th class="c">D2</th><th class="c">D3</th></tr>
+<tr><th>O1</th><td class="c">4</td><td class="c">6</td><td class="c">9</td><td class="c">60</td><td class="c">50</td><td class="c">40</td></tr>
+<tr><th>O2</th><td class="c">5</td><td class="c">3</td><td class="c">4</td><td class="c">70</td><td class="c">30</td><td class="c">50</td></tr>
+</table>
+<table>
+<tr><th>Caso</th><th>Solución</th><th>Costo</th></tr>
+<tr><td>Transporte clásico (sin costos fijos), PL</td><td>O1→D1 30, O1→D2 5, O2→D2 20, O2→D3 20</td><td>290 (solo variable)</td></tr>
+<tr><td>Con cargo fijo, sin lote mínimo (\(L=0\))</td><td>O1→D1 30, O1→D3 5, O2→D2 25, O2→D3 15</td><td>300 + 180 = <strong>480</strong></td></tr>
+<tr><td>Con cargo fijo y lote mínimo \(L=10\)</td><td>O1→D1 30, O1→D2 10, O2→D2 15, O2→D3 20</td><td>305 + 190 = <strong>495</strong></td></tr>
+<tr><td>Relajación lineal (cualquiera de los dos)</td><td>\(y_{12}=0.2\), \(y_{22}=0.8\) fraccionarias</td><td>434 (cota inferior)</td></tr>
+</table>
+<p><strong>Lectura para el examen:</strong> (1) el envío de 5 unidades O1→D3 es legal sin lote mínimo, pero con \(L=10\) queda prohibido y el óptimo cambia (sube 15). Esta es la típica pregunta «¿qué habría cambiado si…?». (2) La relajación «paga» solo una fracción del costo fijo (\(0.2\cdot50\)), por eso da 434 y no 480. (3) Si no se usara la \(M\) ajustada sino \(M=10^6\), la relajación pagaría casi nada de costo fijo y la cota sería mucho peor.</p>
+
+<h3 id="m-corte">4.7 Problema de corte (cutting stock) con patrones</h3>
+<p><strong>Enunciado:</strong> rollos (o láminas) de tamaño estándar \(W\); se piden \(d_k\) piezas de tamaño \(w_k\). Un <strong>patrón</strong> \(p\) es una forma de cortar un rollo: \(a_{pk}\) piezas del tipo \(k\) salen de un rollo cortado con el patrón \(p\) (debe cumplir \(\sum_k a_{pk}w_k\le W\)).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{p\in P}x_p\quad(\text{o }\textstyle\sum_p c_px_p)\\
+\text{sujeto a }\quad&\sum_{p\in P}a_{pk}x_p\ge d_k&&\forall k\in K\\
+&x_p\in\mathbb{Z}_+&&\forall p\in P
+\end{aligned}
+\]
+</div>
+<p>\(x_p\) = número de rollos cortados con el patrón \(p\). <strong>Ejemplo (resuelto):</strong> \(W=10\) m; piezas de 3 m (9 unidades), 4 m (6) y 5 m (4). Patrones con desperdicio menor a 3 m: \((0,0,2)\), \((0,1,1)\), \((0,2,0)\), \((1,0,1)\), \((2,1,0)\), \((3,0,0)\), donde \((a_3,a_4,a_5)\) cuenta piezas de 3, 4 y 5 m.</p>
+<ul>
+<li>Solución óptima: 2 rollos con \((0,0,2)\) (5+5) y 6 rollos con \((2,1,0)\) (3+3+4), <strong>8 rollos</strong>. Se producen 12 piezas de 3 m (3 sobran), 6 de 4 m y 4 de 5 m.</li>
+<li><strong>Prueba de optimalidad por cota:</strong> la longitud total pedida es \(27+24+20=71\) m, así que hacen falta al menos \(\lceil71/10\rceil=8\) rollos. La solución usa 8, luego es óptima.</li>
+<li>Si hay muchos patrones posibles, se usa <strong>generación de columnas</strong> (Gilmore–Gomory): el subproblema que busca un patrón nuevo es una mochila. En el Taller 4 los patrones eran fijos y dados.</li>
+</ul>
+
+<h3 id="m-asig">4.8 Asignación y asignación generalizada</h3>
+<div class="grid2">
+<div class="model"><strong>Asignación (caso del MCFP)</strong>
+\[
+\begin{aligned}
+\min\ z&=\sum_i\sum_j c_{ij}x_{ij}\\
+\text{s.a. }&\sum_j x_{ij}=1\quad\forall i\ \text{(agente)}\\
+&\sum_i x_{ij}=1\quad\forall j\ \text{(tarea)}\\
+&x_{ij}\ge0
+\end{aligned}
+\]
+Integral por unimodularidad total. Se resuelve con el algoritmo húngaro en \(O(n^3)\).
+</div>
+<div class="model"><strong>Asignación generalizada (GAP)</strong>
+\[
+\begin{aligned}
+\min\ z&=\sum_i\sum_j c_{ij}x_{ij}\\
+\text{s.a. }&\sum_i x_{ij}=1\quad\forall j\\
+&\sum_j a_{ij}x_{ij}\le b_i\quad\forall i\ \text{(capacidad)}\\
+&x_{ij}\in\{0,1\}
+\end{aligned}
+\]
+La restricción de capacidad con pesos \(a_{ij}\) rompe la unimodularidad: <strong>es NP-difícil</strong> y sí hay que declarar binarias.
+</div>
+</div>
+
+<h3 id="m-turnos">4.9 Programación de turnos de personal (Winston, oficina postal)</h3>
+<p><strong>Enunciado:</strong> cada empleado trabaja 5 días consecutivos y descansa 2. Se requieren empleados por día: lunes 17, martes 13, miércoles 15, jueves 19, viernes 14, sábado 16, domingo 11. Minimizar el número de empleados.</p>
+<ol class="steps">
+<li><strong>Variable:</strong> \(x_i\in\mathbb{Z}_+\) = empleados que <em>empiezan</em> su semana laboral el día \(i\) (\(i=1\) lunes, …, 7 domingo). La clave es definir la variable por día de inicio y no por día trabajado.</li>
+<li><strong>Restricción del día \(j\):</strong> trabajan el día \(j\) quienes empezaron en \(j, j-1, j-2, j-3, j-4\) (de forma cíclica). Por ejemplo, el lunes: \(x_1+x_4+x_5+x_6+x_7\ge17\).</li>
+<li><strong>Modelo:</strong> minimizar \(z=\sum_{i=1}^{7}x_i\) sujeto a las 7 restricciones de cobertura, \(x_i\in\mathbb{Z}_+\).</li>
+<li><strong>Resultados (solver):</strong> la relajación da \(z=22.33\); el óptimo entero es \(z=23\) (por ejemplo \(x=(5,6,0,8,0,4,0)\)). Como la cota es 22.33 y los empleados son enteros, cualquier solución con 23 es óptima: \(\lceil22.33\rceil=23\).</li>
+</ol>
+
+<h3 id="m-sched">4.10 Programación de tareas (scheduling)</h3>
+
+<h4>a) Una máquina, minimizar la suma ponderada de tiempos de terminación</h4>
+<p>Tareas \(j\in J\) con duración \(p_j\) y peso \(w_j\). Variables: \(s_j\ge0\) inicio de la tarea \(j\); \(y_{jk}=1\) si \(j\) va antes que \(k\) (para \(j\lt k\)).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{j\in J}w_j\,(s_j+p_j)\\
+\text{sujeto a }\quad&s_j+p_j\le s_k+M(1-y_{jk})&&\forall j\lt k\quad(j\text{ antes de }k)\\
+&s_k+p_k\le s_j+M\,y_{jk}&&\forall j\lt k\quad(k\text{ antes de }j)\\
+&s_j\ge0,\quad y_{jk}\in\{0,1\},\qquad M=\textstyle\sum_j p_j
+\end{aligned}
+\]
+</div>
+<p><strong>Ejemplo (resuelto):</strong> \(p=(4,2,6,3)\), \(w=(2,3,4,1)\). Óptimo: secuencia 2 → 3 → 1 → 4, con \(C=(2,8,12,15)\) y \(z=3(2)+4(8)+2(12)+1(15)=77\). Coincide con la regla <strong>WSPT</strong> (ordenar por \(w_j/p_j\) de mayor a menor: 1.5, 0.67, 0.5, 0.33), que es óptima para este problema. Moraleja: si existe una regla polinomial exacta, no hace falta la PLEM; el modelo es útil cuando se agregan restricciones (fechas de liberación, precedencias…).</p>
+<p><strong>Variantes:</strong> tardanza \(T_j\ge s_j+p_j-d_j\), \(T_j\ge0\) y minimizar \(\sum w_jT_j\); precedencia \(j\to k\): \(s_k\ge s_j+p_j\); fecha de liberación \(s_j\ge r_j\).</p>
+
+<h4>b) Máquinas paralelas idénticas, minimizar el makespan</h4>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } &C_{\max}\\
+\text{sujeto a }\quad&\sum_{i\in I}x_{ij}=1&&\forall j\ \text{(cada tarea en una máquina)}\\
+&C_{\max}\ge\sum_{j\in J}p_jx_{ij}&&\forall i\ \text{(carga de cada máquina)}\\
+&x_{ij}\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p><strong>Ejemplo:</strong> 2 máquinas, \(p=(5,4,3,3,3)\). Óptimo \(C_{\max}=9\): \(\{5,4\}\) y \(\{3,3,3\}\). La heurística LPT (la tarea más larga a la máquina menos cargada) da 10: 5→M1, 4→M2, 3→M2 (7), 3→M1 (8), 3→M2 (10). <strong>Una heurística no garantiza el óptimo; la PLEM sí, y además da la cota.</strong></p>
+
+<h3 id="m-tsp">4.11 Problema del agente viajero (TSP)</h3>
+<p>Nodos \(V=\{1,\dots,n\}\); \(c_{ij}\) distancia; \(x_{ij}=1\) si el recorrido va directamente de \(i\) a \(j\).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{i}\sum_{j\ne i}c_{ij}x_{ij}\\
+\text{sujeto a }\quad&\sum_{j\ne i}x_{ij}=1\quad\forall i\ \text{(sale una vez)},\qquad \sum_{i\ne j}x_{ij}=1\quad\forall j\ \text{(entra una vez)}\\
+&\text{eliminación de subtours (MTZ):}\quad u_i-u_j+(n-1)\,x_{ij}\le n-2\quad \forall i\ne j,\ i,j\in\{2,\dots,n\}\\
+&1\le u_i\le n-1\ (i=2,\dots,n),\qquad x_{ij}\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<ul>
+<li><strong>Sin la eliminación de subtours</strong> el modelo es una asignación y puede dar varios ciclos separados (1→2→1 y 3→4→5→3).</li>
+<li><strong>MTZ:</strong> \(u_i\) es la posición del nodo \(i\) en el recorrido. Si \(x_{ij}=1\), la restricción da \(u_j\ge u_i+1\). En un subtour que no pasa por el nodo 1 esto daría \(u_i>u_i\), lo cual es imposible. Son \(O(n^2)\) restricciones, pero su relajación es débil.</li>
+<li><strong>DFJ (Dantzig–Fulkerson–Johnson):</strong> \(\sum_{i\in S}\sum_{j\in S}x_{ij}\le|S|-1\ \forall S\subset V,\ 2\le|S|\le n-1\). Es más fuerte, pero hay un número exponencial de restricciones: se agregan solo cuando se violan (como planos de corte).</li>
+<li><strong>Ejemplo (5 nodos, resuelto):</strong> con la matriz de distancias de abajo, el recorrido óptimo es 1→4→5→2→3→1, de longitud \(2+6+3+4+4=19\).</li>
+</ul>
+<table style="width:auto">
+<tr><th></th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
+<tr><th>1</th><td class="c">0</td><td class="c">3</td><td class="c">4</td><td class="c">2</td><td class="c">7</td></tr>
+<tr><th>2</th><td class="c">3</td><td class="c">0</td><td class="c">4</td><td class="c">6</td><td class="c">3</td></tr>
+<tr><th>3</th><td class="c">4</td><td class="c">4</td><td class="c">0</td><td class="c">5</td><td class="c">8</td></tr>
+<tr><th>4</th><td class="c">2</td><td class="c">6</td><td class="c">5</td><td class="c">0</td><td class="c">6</td></tr>
+<tr><th>5</th><td class="c">7</td><td class="c">3</td><td class="c">8</td><td class="c">6</td><td class="c">0</td></tr>
+</table>
+
+<h3 id="m-vrp">4.12 Ruteo de vehículos con capacidad (CVRP)</h3>
+<p>Depósito 0; clientes \(N=\{1,\dots,n\}\) con demanda \(q_i\); vehículos idénticos de capacidad \(Q\); hay \(K\) vehículos disponibles. \(x_{ij}=1\) si un vehículo va de \(i\) a \(j\); \(u_i\) = carga acumulada al salir de \(i\).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{i}\sum_{j\ne i}c_{ij}x_{ij}\\
+\text{sujeto a }\quad&\sum_{j\ne i}x_{ij}=1,\quad \sum_{j\ne i}x_{ji}=1&&\forall i\in N\ \text{(cada cliente se visita una vez)}\\
+&\sum_{j\in N}x_{0j}\le K,\qquad \sum_{j\in N}x_{0j}=\sum_{j\in N}x_{j0}&&\text{(vehículos que salen = que vuelven)}\\
+&u_j\ge u_i+q_j-Q\,(1-x_{ij})&&\forall i,j\in N,\ i\ne j\ \text{(MTZ de carga)}\\
+&q_i\le u_i\le Q&&\forall i\in N\\
+&x_{ij}\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p>La restricción MTZ de carga elimina a la vez los subtours y los recorridos que exceden la capacidad. Si \(x_{ij}=1\), la carga crece en \(q_j\); si \(x_{ij}=0\), la restricción queda inactiva porque \(u_i+q_j-Q\le q_j\le u_j\). <strong>En el Taller 4 el profesor pidió investigar formulaciones eficientes del VRP</strong>: menciona MTZ (compacta pero débil), flujo de dos índices con cortes de capacidad \(\sum_{i\notin S}\sum_{j\in S}x_{ij}\ge\lceil q(S)/Q\rceil\) (fuerte, exponencial, se separan como cortes) y la partición de conjuntos sobre rutas (generación de columnas).</p>
+
+<h3 id="m-lot">4.13 Dimensionamiento de lotes con costo de preparación</h3>
+<p>Periodos \(t=1,\dots,T\); demanda \(d_t\); costo de preparación \(S_t\); costo unitario \(c_t\); costo de inventario \(h_t\); capacidad \(C_t\).</p>
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{t=1}^{T}\left(S_ty_t+c_tx_t+h_tI_t\right)\\
+\text{sujeto a }\quad&I_{t-1}+x_t-I_t=d_t&&t=1,\dots,T\ \text{(balance de inventario)}\\
+&x_t\le \min\Big(C_t,\ \textstyle\sum_{\tau=t}^{T}d_\tau\Big)\,y_t&&t=1,\dots,T\ \text{(preparación)}\\
+&I_0=0,\ x_t,I_t\ge0,\ y_t\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p>La ecuación de balance es una conservación de flujo (nodo = periodo); la preparación agrega el cargo fijo.</p>
+
+<!-- ===================================================== -->
+<h2 id="bb">5. Ramificación y acotamiento (Branch &amp; Bound)</h2>
+
+<h3>5.1 Idea central</h3>
+<div class="box idea"><span class="t">Idea central</span>
+<strong>Dividir</strong> el problema en subproblemas más pequeños (ramificar) y <strong>descartar</strong> subproblemas completos sin explorarlos cuando su cota demuestra que no pueden contener una solución mejor que la que ya se tiene (acotar / podar). La cota de cada subproblema se obtiene resolviendo su <strong>relajación lineal</strong>.
+</div>
+
+<p><strong>Ramificar sobre \(x_j\)</strong> cuando el PL relajado da \(x_j=\bar x_j\) fraccionario: se crean dos subproblemas,</p>
+\[ \text{SP}_a:\ \text{original}+\{x_j\le\lfloor\bar x_j\rfloor\}\qquad\qquad \text{SP}_b:\ \text{original}+\{x_j\ge\lceil\bar x_j\rceil\} \]
+<p>Ninguna solución entera se pierde (los enteros entre \(\lfloor\bar x_j\rfloor\) y \(\lceil\bar x_j\rceil\) no existen) y la solución fraccionaria actual queda eliminada de ambos. Para una binaria: \(x_j=0\) y \(x_j=1\).</p>
+
+<h3>5.2 Reglas de poda (criterios de terminación de un nodo)</h3>
+<p>En maximización, con \(z^*\) el valor del incumbente (mejor solución entera conocida; al inicio \(-\infty\)), un nodo se poda si:</p>
+<ol>
+<li><strong>Por infactibilidad:</strong> su PL relajado es infactible.</li>
+<li><strong>Por cota (acotamiento):</strong> el valor de su PL relajado es \(\le z^*\). Nada en ese subárbol puede superar al incumbente. Si todos los coeficientes del objetivo son enteros y las variables son enteras, basta con \(\lfloor z_{PL}\rfloor\le z^*\).</li>
+<li><strong>Por integralidad (optimalidad):</strong> su PL relajado da una solución entera. Es la mejor de ese subárbol; si mejora \(z^*\), pasa a ser el nuevo incumbente. No se sigue ramificando.</li>
+</ol>
+<p>El algoritmo termina cuando no quedan nodos abiertos: el incumbente es óptimo (gap 0). Si no hay incumbente, el problema es infactible.</p>
+
+<h3>5.3 Pseudocódigo</h3>
+<pre>
+Entrada: PE  max { c^T x : Ax ≤ b, x ≥ 0, x_j entero para j ∈ E }
+Salida:  solución óptima x* y valor z*
+
+ 1: z* ← −∞ ;  x* ← ninguno
+ 2: L ← { PE }                                   ▷ lista de nodos abiertos
+ 3: while L ≠ ∅ do
+ 4:    escoger y sacar un nodo N de L            ▷ regla: profundidad o mejor cota
+ 5:    resolver la relajación lineal de N → (x̄, z̄)
+ 6:    if N es infactible then continue           ▷ poda por infactibilidad
+ 7:    if z̄ ≤ z* then continue                    ▷ poda por cota
+ 8:    if x̄_j es entera para todo j ∈ E then
+ 9:        z* ← z̄ ;  x* ← x̄                      ▷ nuevo incumbente (poda por integralidad)
+10:    else
+11:        escoger j ∈ E con x̄_j fraccionaria
+12:        L ← L ∪ { N ∧ x_j ≤ ⌊x̄_j⌋ ,  N ∧ x_j ≥ ⌈x̄_j⌉ }   ▷ ramificar
+13:    end if
+14: end while
+15: retornar x*, z*            ▷ si x* = ninguno, el PE es infactible
+</pre>
+
+<h3 id="bb-ej1">5.4 Ejemplo 1 completo (Winston), paso a paso</h3>
+<div class="model">
+\[
+\begin{aligned}
+\text{maximizar } z&=8x_1+5x_2\\
+\text{sujeto a }\quad&x_1+x_2\le6\\
+&9x_1+5x_2\le45\\
+&x_1,x_2\ge0\ \text{y enteras}
+\end{aligned}
+\]
+</div>
+
+<p><strong>SP1 (raíz, sin restricciones extra).</strong> Resolvemos el PL. Vértices candidatos: \((0,0)\), \((5,0)\), \((0,6)\) y la intersección de \(x_1+x_2=6\) con \(9x_1+5x_2=45\): restando 5 veces la primera de la segunda, \(4x_1=15\Rightarrow x_1=3.75\), \(x_2=2.25\). Valores: \(z(5,0)=40\), \(z(0,6)=30\), \(z(3.75,2.25)=30+11.25=41.25\). <strong>Óptimo del PL: \(x=(3.75,\ 2.25)\), \(z=41.25\).</strong> Cota superior del PE: 41.25. Como \(x_1\) es fraccionaria, se ramifica sobre \(x_1\): SP2 con \(x_1\ge4\) y SP3 con \(x_1\le3\).</p>
+
+<p><strong>SP2 (\(x_1\ge4\)).</strong> De \(9x_1+5x_2\le45\) con \(x_1\ge4\): \(x_2\le(45-9x_1)/5\). Aumentar \(x_1\) en 1 obliga a bajar \(x_2\) en \(9/5\); el cambio en \(z\) es \(8-5(9/5)=-1\lt0\), así que conviene el menor \(x_1\) posible: \(x_1=4\), \(x_2=9/5=1.8\). Se verifica \(4+1.8=5.8\le6\). <strong>\(z=32+9=41\).</strong> Hay fracción en \(x_2\).</p>
+
+<p><strong>Elección del nodo:</strong> con búsqueda en profundidad (LIFO, como Winston) seguimos por SP2. Ramificamos sobre \(x_2\): SP4 con \(x_2\ge2\) y SP5 con \(x_2\le1\).</p>
+
+<p><strong>SP4 (\(x_1\ge4,\ x_2\ge2\)).</strong> \(9(4)+5(2)=46>45\): <strong>infactible</strong>. Se poda por infactibilidad.</p>
+
+<p><strong>SP5 (\(x_1\ge4,\ x_2\le1\)).</strong> Con \(x_2=1\): \(9x_1\le40\Rightarrow x_1\le4.444\). \(z=8(4.444)+5=40.556\). (Se comprueba que es el óptimo: aumentar \(x_2\) es imposible y bajar \(x_2\) a 0 permite \(x_1=5\) con \(z=40\lt40.556\).) <strong>\(x=(4.444,\ 1)\), \(z=40.556\).</strong> Se ramifica sobre \(x_1\): SP6 con \(x_1\ge5\) y SP7 con \(x_1\le4\).</p>
+
+<p><strong>SP6 (\(x_1\ge5,\ x_2\le1\)).</strong> \(9x_1\le45-5x_2\) con \(x_1\ge5\) obliga \(x_1=5\), \(x_2=0\). <strong>\(z=40\), solución entera.</strong> Nuevo incumbente \(z^*=40\) en \((5,0)\).</p>
+
+<p><strong>SP7 (\(x_1=4\) porque \(4\le x_1\le4\); \(x_2\le1\)).</strong> \(x=(4,1)\), \(z=37\). Entera, pero \(37\le40\): se poda (no mejora el incumbente).</p>
+
+<p><strong>SP3 (\(x_1\le3\)).</strong> Con \(x_1=3\), la restricción \(x_1+x_2\le6\) da \(x_2\le3\) y \(9(3)+5(3)=42\le45\). <strong>\(x=(3,3)\), \(z=39\).</strong> Entera, pero \(39\le40\): se poda por cota.</p>
+
+<p><strong>No quedan nodos abiertos. Óptimo: \(x_1=5,\ x_2=0,\ z^*=40\).</strong> (Comprobado con solver.)</p>
+
+<ul class="tree">
+<li><span class="node">SP1: \(x=(3.75,2.25)\), \(z=41.25\)</span>
+  <ul>
+  <li><span class="node">SP2 \(x_1\ge4\): \((4,1.8)\), \(z=41\)</span>
+    <ul>
+    <li><span class="node prune">SP4 \(x_2\ge2\): infactible</span></li>
+    <li><span class="node">SP5 \(x_2\le1\): \((4.44,1)\), \(z=40.56\)</span>
+      <ul>
+      <li><span class="node best">SP6 \(x_1\ge5\): \((5,0)\), \(z=40\) ✔ óptimo</span></li>
+      <li><span class="node prune">SP7 \(x_1\le4\): \((4,1)\), \(z=37\le40\), podado</span></li>
+      </ul>
+    </li>
+    </ul>
+  </li>
+  <li><span class="node prune">SP3 \(x_1\le3\): \((3,3)\), \(z=39\le40\), podado</span></li>
+  </ul>
+</li>
+</ul>
+
+<div class="box tip"><span class="t">Para sustentar en el examen</span>
+<ul>
+<li>¿Qué certifica la optimalidad? Que <strong>no quedan nodos abiertos</strong>: todos fueron podados por infactibilidad, por cota o por integralidad. En ese momento, cota superior = cota inferior = 40.</li>
+<li>Observa que \((3,3)\), el «redondeo» natural del PL, da 39 y no es óptimo, y que el óptimo \((5,0)\) es un vértice de la región del PL distinto de su óptimo.</li>
+<li>Si se hubiera explorado primero SP3, el incumbente inicial sería 39 y se habrían explorado los mismos nodos, en otro orden. El orden afecta cuántos nodos se exploran, pero no el óptimo.</li>
+</ul>
+</div>
+
+<h3 id="bb-ej2">5.5 Ejemplo 2: mochila 0-1 por ramificación y acotamiento</h3>
+<div class="model">
+\[ \text{maximizar } z=16x_1+22x_2+12x_3+8x_4\quad\text{sujeto a}\quad 5x_1+7x_2+4x_3+3x_4\le14,\quad x_j\in\{0,1\} \]
+</div>
+<p>Razones \(c_j/a_j\): \(3.2,\ 3.14,\ 3,\ 2.67\). Ya están en orden. La relajación de cada nodo se resuelve con la regla voraz: meter los objetos libres en ese orden y fraccionar el que no cabe completo.</p>
+
+<table>
+<tr><th>Nodo</th><th>Fijaciones</th><th>Relajación (voraz)</th><th>\(z\)</th><th>Decisión</th></tr>
+<tr><td>1</td><td>—</td><td>\(x_1=1\) (5), \(x_2=1\) (12), queda 2 → \(x_3=2/4=0.5\)</td><td>44</td><td>ramificar \(x_3\)</td></tr>
+<tr><td>2</td><td>\(x_3=1\)</td><td>queda 10: \(x_1=1\) (queda 5), \(x_2=5/7\)</td><td>43.71</td><td>ramificar \(x_2\)</td></tr>
+<tr><td>4</td><td>\(x_3=1,x_2=1\)</td><td>peso 11, queda 3: \(x_1=3/5\)</td><td>43.6</td><td>ramificar \(x_1\)</td></tr>
+<tr><td>5</td><td>\(x_3=x_2=x_1=1\)</td><td>peso 16 > 14</td><td>—</td><td>poda: infactible</td></tr>
+<tr><td>6</td><td>\(x_3=x_2=1,x_1=0\)</td><td>peso 11, \(x_4=1\) (14)</td><td><strong>42</strong></td><td>entera → incumbente \(z^*=42\)</td></tr>
+<tr><td>7</td><td>\(x_3=1,x_2=0\)</td><td>\(x_1=1,x_4=1\): peso 12, entera</td><td>36</td><td>poda por cota (36 ≤ 42)</td></tr>
+<tr><td>3</td><td>\(x_3=0\)</td><td>\(x_1=x_2=1\) (12), queda 2: \(x_4=2/3\)</td><td>43.33</td><td>\(\lfloor43.33\rfloor=43>42\): ramificar \(x_4\)</td></tr>
+<tr><td>8</td><td>\(x_3=0,x_4=1\)</td><td>queda 11: \(x_1=1\) (queda 6), \(x_2=6/7\)</td><td>42.86</td><td>\(\lfloor42.86\rfloor=42\le42\): <strong>poda por cota</strong></td></tr>
+<tr><td>9</td><td>\(x_3=0,x_4=0\)</td><td>\(x_1=x_2=1\): peso 12, entera</td><td>38</td><td>poda por cota</td></tr>
+</table>
+<p><strong>Óptimo: \(x=(0,1,1,1)\), \(z^*=42\).</strong> El nodo 8 muestra el truco de la cota entera: como todos los \(c_j\) son enteros, ningún descendiente puede valer 42.86, a lo sumo 42, que no mejora el incumbente.</p>
+
+<h3>5.6 Decisiones del algoritmo (preguntas de «por qué»)</h3>
+<table>
+<tr><th>Decisión</th><th>Opciones</th><th>Efecto</th></tr>
+<tr><td>Selección del nodo</td><td><strong>Profundidad (LIFO)</strong>: baja rápido hasta una hoja.<br><strong>Mejor cota (best-bound)</strong>: el nodo con la mejor \(z\) relajada.</td><td>La búsqueda en profundidad encuentra pronto soluciones enteras (incumbentes) y usa poca memoria. La de mejor cota mejora rápido la cota dual y explora menos nodos en total, pero usa más memoria. Los solvers combinan ambas.</td></tr>
+<tr><td>Variable de ramificación</td><td>La más fraccionaria (más cerca de 0.5), la primera, por pseudocostos, <em>strong branching</em></td><td>Ramificar sobre la variable «más importante» (por ejemplo, abrir una planta antes que un envío) reduce mucho el árbol.</td></tr>
+<tr><td>Primera rama</td><td>\(\le\) o \(\ge\) primero</td><td>Cambia el orden y el momento en que aparece el incumbente.</td></tr>
+<tr><td>Solución inicial</td><td>Heurística (voraz, recocido, equipo00 en el Taller 4)</td><td>Un buen incumbente desde el inicio permite podar por cota desde el principio (<em>arranque en caliente</em>).</td></tr>
+</table>
+
+<h3 id="bb-cortes">5.7 Planos de corte y ramificación y corte</h3>
+<div class="box def"><span class="t">Definición — Desigualdad válida / plano de corte</span>
+Una desigualdad \(\pi^\top x\le\pi_0\) es <strong>válida</strong> si la cumplen <em>todas</em> las soluciones enteras factibles. Es un <strong>corte</strong> si además la viola la solución óptima actual del PL relajado. Agregarla elimina esa solución fraccionaria sin perder ninguna solución entera, y acerca la formulación a la envolvente convexa.
+</div>
+<p><strong>Ejemplo (desigualdad de cobertura para la mochila de 5.5):</strong> los objetos \(\{1,2,3\}\) pesan juntos \(5+7+4=16>14\): no caben los tres. Por tanto \(x_1+x_2+x_3\le2\) es válida. La solución del PL de la raíz, \((1,1,0.5,0)\), da \(1+1+0.5=2.5>2\): la viola, así que es un corte. En general, si \(C\) es un conjunto con \(\sum_{j\in C}a_j>b\), entonces \(\sum_{j\in C}x_j\le|C|-1\).</p>
+<p><strong>Cortes de Gomory:</strong> se obtienen de una fila de la tabla Simplex óptima con lado derecho fraccionario: si \(x_B+\sum_j\bar a_jx_j=\bar b\), el corte es \(\sum_j f(\bar a_j)\,x_j\ge f(\bar b)\), donde \(f(\cdot)\) es la parte fraccionaria.</p>
+<p><strong>Ramificación y corte (branch &amp; cut):</strong> es lo que hacen Gurobi, CPLEX y HiGHS: en cada nodo se agregan cortes para mejorar la cota y luego se ramifica. Se combina con <em>presolve</em> (eliminar variables y restricciones redundantes) y heurísticas para encontrar incumbentes.</p>
+
+<!-- ===================================================== -->
+<h2 id="pd">6. Programación dinámica (mochila y programación de tareas)</h2>
+
+<div class="box thm"><span class="t">Principio de optimalidad de Bellman</span>
+Una política óptima tiene la propiedad de que, cualesquiera que sean el estado y la decisión iniciales, las decisiones restantes constituyen una política óptima con respecto al estado que resulta de la primera decisión. <em>Consecuencia:</em> el problema se resuelve por etapas con una <strong>ecuación recursiva</strong>, reutilizando las soluciones de los subproblemas.
+</div>
+
+<p><strong>Elementos de todo modelo de PD</strong> (escríbelos siempre en el examen):</p>
+<ol>
+<li><strong>Etapas</strong> \(k\): en qué orden se toman las decisiones.</li>
+<li><strong>Estado</strong> \(s\): la información mínima necesaria para decidir lo que falta.</li>
+<li><strong>Decisión</strong> en cada etapa y su efecto: transición \(s\to s'\).</li>
+<li><strong>Función de valor</strong> \(f_k(s)\) y su <strong>recursión</strong>.</li>
+<li><strong>Condición inicial</strong> (o de frontera) y <strong>reconstrucción</strong> de la solución (hacia atrás).</li>
+</ol>
+
+<h3>6.1 Mochila 0-1 por programación dinámica</h3>
+<p>\(f_k(c)\) = máximo valor usando solo los objetos \(1,\dots,k\) con capacidad \(c\).</p>
+\[ f_0(c)=0,\qquad f_k(c)=\begin{cases} f_{k-1}(c) & \text{si } a_k>c\\ \max\{\,f_{k-1}(c),\ c_k+f_{k-1}(c-a_k)\,\} & \text{si } a_k\le c\end{cases} \]
+<p>«No llevar \(k\)» o «llevar \(k\) y usar la capacidad que queda de la mejor forma con los objetos anteriores».</p>
+<p><strong>Ejemplo:</strong> capacidad \(b=5\); objetos (peso, valor): 1: (2, 3), 2: (3, 4), 3: (4, 5), 4: (5, 6).</p>
+<table>
+<tr><th>\(f_k(c)\)</th><th class="c">c=0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
+<tr><td>\(k=0\)</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td>\(k=1\) (2, 3)</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">3</td><td class="c">3</td><td class="c">3</td></tr>
+<tr><td>\(k=2\) (3, 4)</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">max(3, 4+0)=4</td><td class="c">max(3, 4+0)=4</td><td class="c">max(3, 4+3)=<strong>7</strong></td></tr>
+<tr><td>\(k=3\) (4, 5)</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">4</td><td class="c">max(4, 5+0)=5</td><td class="c">max(7, 5+0)=7</td></tr>
+<tr><td>\(k=4\) (5, 6)</td><td class="c">0</td><td class="c">0</td><td class="c">3</td><td class="c">4</td><td class="c">5</td><td class="c">max(7, 6+0)=<strong>7</strong></td></tr>
+</table>
+<p><strong>Reconstrucción:</strong> \(f_4(5)=f_3(5)=7\Rightarrow x_4=0\); \(f_3(5)=f_2(5)\Rightarrow x_3=0\); \(f_2(5)=7\ne f_1(5)=3\Rightarrow x_2=1\), queda \(c=5-3=2\); \(f_1(2)=3\ne f_0(2)=0\Rightarrow x_1=1\). <strong>Óptimo: objetos 1 y 2, valor 7.</strong></p>
+<p><strong>Complejidad:</strong> \(O(n\,b)\). Es <em>pseudopolinomial</em>: depende del valor numérico de \(b\), no solo del tamaño de la entrada (igual que Ford–Fulkerson depende de \(|f^*|\)). Si \(b\) es enorme, la tabla es enorme.</p>
+
+<h3>6.2 Programación de tareas: intervalos ponderados</h3>
+<p>Tareas \(j\) con inicio \(s_j\), fin \(f_j\) y valor \(v_j\); no se pueden traslapar en el único recurso. Se ordenan por tiempo de fin; \(p(j)\) = la última tarea \(i\lt j\) con \(f_i\le s_j\) (compatible).</p>
+\[ \text{OPT}(0)=0,\qquad \text{OPT}(j)=\max\{\,v_j+\text{OPT}(p(j)),\ \text{OPT}(j-1)\,\} \]
+<p><strong>Ejemplo</strong> (ya ordenado por fin):</p>
+<table>
+<tr><th>\(j\)</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th></tr>
+<tr><td>\([s_j,f_j)\)</td><td class="c">[1,4)</td><td class="c">[3,5)</td><td class="c">[0,6)</td><td class="c">[4,7)</td><td class="c">[3,9)</td><td class="c">[5,9)</td><td class="c">[6,10)</td><td class="c">[8,11)</td></tr>
+<tr><td>\(v_j\)</td><td class="c">5</td><td class="c">1</td><td class="c">8</td><td class="c">4</td><td class="c">6</td><td class="c">3</td><td class="c">2</td><td class="c">4</td></tr>
+<tr><td>\(p(j)\)</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">1</td><td class="c">0</td><td class="c">2</td><td class="c">3</td><td class="c">4</td></tr>
+<tr><td>OPT(\(j\))</td><td class="c">5</td><td class="c">max(1, 5)=5</td><td class="c">max(8, 5)=8</td><td class="c">max(4+5, 8)=9</td><td class="c">max(6, 9)=9</td><td class="c">max(3+5, 9)=9</td><td class="c">max(2+8, 9)=10</td><td class="c">max(4+9, 10)=<strong>13</strong></td></tr>
+</table>
+<p><strong>Reconstrucción:</strong> en 8 se tomó \(v_8+\text{OPT}(4)\) → tarea 8; en 4 se tomó \(v_4+\text{OPT}(1)\) → tarea 4; en 1 → tarea 1. <strong>Tareas {1, 4, 8}, valor 13.</strong></p>
+
+<h3>6.3 Programación de tareas: secuenciación en una máquina (por subconjuntos)</h3>
+<p>Minimizar la tardanza total \(\sum_j T_j\), con \(T_j=\max(0,C_j-d_j)\). Estado = conjunto \(S\) de tareas ya programadas (que ocupan \([0,P(S)]\), con \(P(S)=\sum_{j\in S}p_j\)); la decisión es cuál tarea de \(S\) va de última:</p>
+\[ f(\emptyset)=0,\qquad f(S)=\min_{j\in S}\Big\{\,f(S\setminus\{j\})+\max\big(0,\ P(S)-d_j\big)\Big\} \]
+<p><strong>Ejemplo:</strong> A: \(p=3,d=4\); B: \(p=2,d=3\); C: \(p=4,d=6\).</p>
+<ul>
+<li>\(f(\{A\})=f(\{B\})=f(\{C\})=0\) (ninguna se atrasa sola).</li>
+<li>\(f(\{A,B\})\), \(P=5\): A de última \(0+(5-4)=1\); B de última \(0+(5-3)=2\) → <strong>1</strong> (B, A).</li>
+<li>\(f(\{A,C\})\), \(P=7\): A de última \(0+3=3\); C de última \(0+1=1\) → <strong>1</strong> (A, C).</li>
+<li>\(f(\{B,C\})\), \(P=6\): B de última \(0+3=3\); C de última \(0+0=0\) → <strong>0</strong> (B, C).</li>
+<li>\(f(\{A,B,C\})\), \(P=9\): A de última \(0+5=5\); B de última \(1+6=7\); C de última \(1+3=4\) → <strong>4</strong>.</li>
+</ul>
+<p><strong>Secuencia óptima B → A → C</strong>: terminan en 2, 5, 9; tardanzas 0, 1, 3; total 4. Hay \(2^n\) estados (mucho mejor que \(n!\) secuencias, pero sigue siendo exponencial).</p>
+
+<h3>6.4 Programación dinámica vs. ramificación y acotamiento</h3>
+<table>
+<tr><th></th><th>Programación dinámica</th><th>Ramificación y acotamiento</th></tr>
+<tr><td>Idea</td><td>Descompone en etapas; resuelve <em>todos</em> los subproblemas una vez y los reutiliza</td><td>Divide el espacio de soluciones y <em>descarta</em> regiones con cotas</td></tr>
+<tr><td>Requisito</td><td>Estructura por etapas con estado pequeño (principio de optimalidad)</td><td>Formulación lineal entera y una relajación que dé cotas</td></tr>
+<tr><td>Esfuerzo</td><td>Predecible: \(O(\#\text{estados}\times\#\text{decisiones})\)</td><td>Impredecible: depende de la calidad de las cotas (en el peor caso, exponencial)</td></tr>
+<tr><td>Cuándo usarla</td><td>Mochila con capacidad pequeña, secuencias con pocos trabajos, problemas por periodos</td><td>Modelos generales con muchas restricciones distintas</td></tr>
+</table>
+
+<!-- ===================================================== -->
+<h2 id="soft">7. Software de optimización e interpretación de resultados</h2>
+
+<h3>7.1 Cómo leer el log de Gurobi (o HiGHS)</h3>
+<pre>
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+     0     0  434.000    0    2          -  434.000      -     -    0s
+H    0     0                     495.0000  434.000  12.3%     -    0s
+*    5     0            3        480.0000  480.000  0.00%   1.8    0s
+</pre>
+<table>
+<tr><th>Columna</th><th>Significado</th></tr>
+<tr><td><code>Expl / Unexpl</code></td><td>Nodos ya explorados y nodos abiertos (la lista \(L\) del pseudocódigo).</td></tr>
+<tr><td><code>Obj</code>, <code>Depth</code>, <code>IntInf</code></td><td>Valor del PL relajado del nodo actual, profundidad en el árbol y número de variables enteras con valor fraccionario.</td></tr>
+<tr><td><code>Incumbent</code></td><td>Mejor solución entera encontrada: la <strong>cota primal</strong>. <code>H</code> = la encontró una heurística; <code>*</code> = la encontró un nodo con solución entera.</td></tr>
+<tr><td><code>BestBd</code></td><td>Mejor cota sobre los nodos abiertos: la <strong>cota dual</strong>. En minimización solo puede subir.</td></tr>
+<tr><td><code>Gap</code></td><td>\(|\text{Incumbent}-\text{BestBd}|/|\text{Incumbent}|\). Gurobi se detiene cuando llega a <code>MIPGap</code> (por defecto \(10^{-4}\), es decir 0.01 %).</td></tr>
+</table>
+<p class="small">El log de arriba es ilustrativo: usa el formato de Gurobi con las cifras del ejemplo 4.6 sin lote mínimo (raíz 434, una heurística encuentra 495 y luego un nodo encuentra el óptimo 480, que cierra el gap). En una corrida real los nodos y tiempos varían.</p>
+
+<h3>7.2 Estados de terminación y criterios de parada</h3>
+<ul>
+<li><code>OPTIMAL</code>: gap ≤ <code>MIPGap</code>. Óptimo certificado (dentro de la tolerancia).</li>
+<li><code>TIME_LIMIT</code>: se acabó el tiempo. Se reporta el incumbente y el gap: «la solución está a lo sumo a X % del óptimo». Fue la situación del Taller 4.</li>
+<li><code>INFEASIBLE</code>: el PL de la raíz (o todo el árbol) es infactible. Se revisa con IIS (<code>model.computeIIS()</code>), el subconjunto mínimo de restricciones en conflicto.</li>
+<li><code>UNBOUNDED</code> / <code>INF_OR_UNBD</code>: suele faltar una restricción o una cota.</li>
+<li>Parámetros útiles: <code>TimeLimit</code>, <code>MIPGap</code>, <code>MIPFocus</code> (1 = buscar soluciones factibles, 2 = demostrar optimalidad, 3 = mejorar la cota), <code>Start</code> (arranque en caliente), <code>Threads</code>.</li>
+</ul>
+
+<h3>7.3 Sensibilidad y dualidad en PLEM</h3>
+<div class="box warn"><span class="t">Pregunta frecuente: ¿hay precios sombra en un PLEM?</span>
+<strong>No en el sentido de la PL.</strong> La función de valor de un PE no es lineal ni continua en \(b\) (es escalonada), no hay teorema de dualidad fuerte y la solución puede saltar al cambiar un dato. Lo que se hace en la práctica:
+<ol>
+<li>Fijar las variables enteras en su valor óptimo y resolver el PL que queda (el «modelo fijado»; en Gurobi, <code>model.fixed()</code>). Los duales de ese PL son <em>precios sombra locales</em>, válidos solo mientras no cambie la parte entera.</li>
+<li>Hacer análisis de escenarios: volver a resolver con el dato cambiado (como en el ejemplo 4.6 con \(L=0\) y \(L=10\)).</li>
+</ol>
+</div>
+
+<h3>7.4 Plantilla mínima en Gurobi (Python): transporte con cargo fijo</h3>
+<pre>
+import gurobipy as gp
+from gurobipy import GRB
+
+O = [1, 2]; D = [1, 2, 3]
+s = {1: 50, 2: 40}; d = {1: 30, 2: 25, 3: 20}
+c = {(1,1):4, (1,2):6, (1,3):9, (2,1):5, (2,2):3, (2,3):4}
+K = {(1,1):60, (1,2):50, (1,3):40, (2,1):70, (2,2):30, (2,3):50}
+L = 10
+
+m = gp.Model("transporte_cargo_fijo")
+x = m.addVars(c.keys(), vtype=GRB.INTEGER, lb=0, name="x")   # unidades enviadas
+y = m.addVars(c.keys(), vtype=GRB.BINARY, name="y")          # 1 si se usa el arco
+
+m.setObjective(gp.quicksum(c[a]*x[a] + K[a]*y[a] for a in c), GRB.MINIMIZE)
+m.addConstrs((x.sum(i, '*') &lt;= s[i] for i in O), name="suministro")
+m.addConstrs((x.sum('*', j) == d[j] for j in D), name="demanda")
+m.addConstrs((x[i, j] &lt;= min(s[i], d[j]) * y[i, j] for (i, j) in c), name="activacion")
+m.addConstrs((x[i, j] &gt;= L * y[i, j] for (i, j) in c), name="lote_min")
+
+m.Params.TimeLimit = 60
+m.Params.MIPGap = 0.0
+m.optimize()
+print(m.ObjVal, m.ObjBound, m.MIPGap)                         # 495, 495, 0
+for a in c:
+    if x[a].X &gt; 0.5: print(a, x[a].X)
+</pre>
+
+<!-- ===================================================== -->
+<h2 id="taller4">8. Los modelos del Taller 4 (lo que el examen valida)</h2>
+
+<p>El examen valida el Taller 4 y el profesor insistió en que se debía usar «solo modelos PLEM de los vistos en clases». Prepárate para explicar <strong>qué modelo usaste, por qué y cómo se relaciona con los clásicos</strong>.</p>
+
+<h3>8.1 Fase eliminatoria: Corte y Despacho</h3>
+<p><strong>Situación:</strong> varias plantas cortan láminas de 2440 × 1220 mm con <strong>patrones fijos</strong>; cada patrón tiene su número de cortes; cada planta tiene costo por lámina, costo por corte y capacidad. Los clientes piden cantidades exactas de cada pieza y pueden recibir de varias plantas. Todo envío planta → cliente debe pesar al menos \(W_{\min}\). El envío cuesta tarifa [COP/kg] × peso.</p>
+<p><strong>Es la combinación de dos modelos de clase:</strong> el <em>problema de corte por patrones</em> (4.7) y el <em>transporte con cargo fijo / activación de arcos con lote mínimo</em> (4.6).</p>
+
+<table>
+<tr><th>Símbolo</th><th>Significado</th></tr>
+<tr><td>\(i\in I,\ j\in J,\ k\in K,\ p\in P\)</td><td>plantas, clientes, tipos de pieza, patrones</td></tr>
+<tr><td>\(a_{pk}\)</td><td>piezas \(k\) que salen de una lámina cortada con el patrón \(p\)</td></tr>
+<tr><td>\(c_{ip}=cl_i+cc_i\,nc_p\)</td><td>costo de una lámina con patrón \(p\) en la planta \(i\) [COP]</td></tr>
+<tr><td>\(cap_i,\ d_{jk},\ w_k,\ T_{ij},\ W_{\min}\)</td><td>capacidad [láminas], demanda [piezas], peso [g], tarifa [COP/kg], peso mínimo [g]</td></tr>
+<tr><td>\(x_{ip}\in\mathbb{Z}_+\)</td><td>láminas que corta la planta \(i\) con el patrón \(p\)</td></tr>
+<tr><td>\(y_{ijk}\in\mathbb{Z}_+\)</td><td>piezas \(k\) enviadas de \(i\) a \(j\)</td></tr>
+<tr><td>\(z_{ij}\in\{0,1\}\)</td><td>1 si se usa el arco \(i\to j\)</td></tr>
+</table>
+
+<div class="model">
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_{i}\sum_{p}c_{ip}x_{ip}+\sum_i\sum_j\sum_k\frac{T_{ij}\,w_k}{1000}\,y_{ijk}\\
+\text{sujeto a }\quad&\sum_p x_{ip}\le cap_i&&\forall i\ \text{(capacidad)}\\
+&\sum_i y_{ijk}=d_{jk}&&\forall j,k\ \text{(demanda exacta)}\\
+&\sum_j y_{ijk}\le\sum_p a_{pk}\,x_{ip}&&\forall i,k\ \text{(producción} \ge \text{envío)}\\
+&W_{\min}\,z_{ij}\le\sum_k w_k\,y_{ijk}\le W_j\,z_{ij}&&\forall i,j\ \text{(peso mínimo y activación)}\\
+&y_{ijk}\le d_{jk}\,z_{ij}&&\forall i,j,k\ \text{(desigualdad fuerte)}\\
+&x_{ip}\in\mathbb{Z}_+,\ y_{ijk}\in\mathbb{Z}_+,\ z_{ij}\in\{0,1\}
+\end{aligned}
+\]
+</div>
+<p>donde \(W_j=\sum_k w_kd_{jk}\) es el peso total que pide el cliente \(j\) (una \(M\) ajustada: nunca se le manda más que eso).</p>
+
+<h4>Explicaciones que debes poder dar</h4>
+<ul>
+<li><strong>Unidades:</strong> \(T_{ij}\) [COP/kg] × \(w_k\) [g] / 1000 = COP por pieza. Por eso aparece el 1000.</li>
+<li><strong>Por qué \(z_{ij}\) es binaria:</strong> el peso mínimo es una condición «0 o al menos \(W_{\min}\)» (variable semicontinua, 3.4). No es lineal sin binaria.</li>
+<li><strong>Por qué \(M=W_j\) y no \(10^9\):</strong> la relajación sería débil (3.12) y el gap no cerraría.</li>
+<li><strong>Por qué \(y_{ijk}\le d_{jk}z_{ij}\):</strong> es redundante para las soluciones enteras, pero fortalece la relajación (formulación más fuerte, 2.4), como el \(x_{ij}\le y_i\) de la localización.</li>
+<li><strong>Cortes válidos que se pueden agregar:</strong> \(\sum_i z_{ij}\le\lfloor W_j/W_{\min}\rfloor\) (un cliente no puede tener más arcos que veces cabe el mínimo en su pedido) y \(\sum_i\sum_p a_{pk}x_{ip}\ge\sum_j d_{jk}\) (la producción agregada cubre la demanda agregada).</li>
+<li><strong>Ronda 1 (corte):</strong> solo \(x\): un problema de corte con varias plantas. <strong>Ronda 2 (red):</strong> solo \(y, z\) con inventario \(inv_{ik}\) en lugar de producción: transporte entero con activación de arcos.</li>
+<li><strong>Por qué no se demuestra el óptimo en 45 min:</strong> miles de variables enteras; el problema es NP-difícil; la relajación deja un gap. Por eso se usa arranque en caliente (heurística), límite de tiempo y se reporta el gap como medida de calidad.</li>
+<li><strong>Estrategia de parada:</strong> límite de tiempo con margen para subir el archivo, o gap objetivo. Recuerda: «un gap de 2.44 % significa que la solución está a lo sumo a 2.44 % del óptimo».</li>
+</ul>
+
+<h3>8.2 Fase 2: Scheduling y Reparto (fábrica y reparto)</h3>
+<p>Se pidió usar los modelos de clase más el <strong>VRP investigado</strong>. No pude abrir el enunciado completo de la fase 2 (está dentro de un .zip), así que aquí va la estructura general que se espera. Ajústala a tu enunciado:</p>
+<ol class="steps">
+<li><strong>Producción (scheduling):</strong> asignar y secuenciar órdenes en máquinas: \(x_{jm}\) (orden \(j\) en máquina \(m\)), \(s_j\), \(C_j\), disyuntivas con \(M=\) horizonte (4.10). El tiempo de terminación \(C_j\) es la hora en que la orden queda lista para despacho.</li>
+<li><strong>Reparto (VRP):</strong> rutas desde el depósito con capacidad \(Q\) (4.12). Si hay acople, la salida de un vehículo debe ser posterior a la terminación de lo que lleva: \(t^{\text{salida}}_v\ge C_j-M(1-a_{jv})\), con \(a_{jv}=1\) si la orden \(j\) va en el vehículo \(v\).</li>
+<li><strong>Objetivo:</strong> lo que pida la instancia (costo, tiempo total, tardanza respecto a fechas de entrega).</li>
+<li><strong>Estrategia:</strong> descomposición en dos etapas (primero programar y luego rutear con los tiempos de liberación) o un modelo integrado si el tamaño lo permite. Justifica la elección: el integrado es exacto pero grande; la descomposición es rápida pero puede perder el óptimo global.</li>
+</ol>
+
+<!-- ===================================================== -->
+<h2 id="preguntas">9. Banco de preguntas conceptuales (con respuesta)</h2>
+<p>Intenta responder en voz alta antes de abrir cada una.</p>
+
+<details><summary>1. ¿Por qué no se puede resolver un PE con el Simplex y redondear?</summary><div>
+El redondeo puede dar soluciones infactibles o lejanas del óptimo (ejemplo 2.3: el PL da 39 en \((1.86,0)\), el redondeo factible da 21 y el óptimo es 33 en \((0,3)\)). Además, el óptimo del PL está en un vértice que en general no es entero, y con binarias redondear 0.5 no tiene significado. El Simplex sí sirve como herramienta <em>dentro</em> de la ramificación y acotamiento para obtener cotas.</div></details>
+
+<details><summary>2. ¿Qué relación hay entre el valor del PL relajado y el del PE?</summary><div>
+\(S_{PE}\subseteq S_{PL}\Rightarrow\) en maximización \(z_{PE}^*\le z_{PL}^*\) y en minimización \(z_{PE}^*\ge z_{PL}^*\). Si el óptimo del PL es entero, también es óptimo del PE. Si el PL es infactible, el PE también lo es.</div></details>
+
+<details><summary>3. ¿Qué tres criterios permiten podar un nodo en ramificación y acotamiento?</summary><div>
+(1) Infactibilidad del PL relajado del nodo. (2) Cota: su valor relajado no mejora el incumbente (en maximización \(z_{PL}\le z^*\), o \(\lfloor z_{PL}\rfloor\le z^*\) si los coeficientes son enteros). (3) Integralidad: la solución del PL es entera; se actualiza el incumbente si mejora.</div></details>
+
+<details><summary>4. ¿Qué certifica que la solución de ramificación y acotamiento es óptima?</summary><div>
+Que no quedan nodos abiertos: todo el espacio de soluciones fue explorado o descartado con una justificación (cota, infactibilidad o integralidad). Equivalentemente, la cota primal coincide con la cota dual (gap 0).</div></details>
+
+<details><summary>5. ¿Qué es el gap y cómo se interpreta un gap de 3 %?</summary><div>
+Gap \(=|z_P-z_D|/|z_P|\), con \(z_P\) el incumbente y \(z_D\) la mejor cota. Un gap de 3 % significa que el óptimo está entre \(z_D\) y \(z_P\): la solución reportada es como mucho 3 % peor que el óptimo. Puede incluso ser óptima y faltar solo demostrarlo.</div></details>
+
+<details><summary>6. ¿Por qué el problema de transporte o de asignación da soluciones enteras sin declarar variables enteras?</summary><div>
+Porque su matriz de restricciones (incidencia nodo-arco) es totalmente unimodular. Con ofertas y demandas enteras, todos los vértices del poliedro son enteros, y el Simplex termina en un vértice.</div></details>
+
+<details><summary>7. ¿Qué cambia si al transporte le agrego un costo fijo por arco? ¿Sigue siendo un problema de red?</summary><div>
+Ya no. Hay que introducir \(y_{ij}\in\{0,1\}\) y la restricción \(x_{ij}\le M_{ij}y_{ij}\), que no es de red. Se pierde la unimodularidad total, la relajación puede dar \(y\) fraccionarias (ejemplo 4.6: \(y=0.2\)) y hay que usar ramificación y acotamiento. El problema pasa a ser NP-difícil.</div></details>
+
+<details><summary>8. ¿Qué es una formulación más fuerte y por qué conviene?</summary><div>
+\(P_1\) es más fuerte que \(P_2\) si \(P_1\subseteq P_2\) y ambas tienen las mismas soluciones enteras. La relajación de \(P_1\) está más cerca del óptimo entero: mejores cotas, más poda y menos nodos. Ejemplo: localización de plantas con \(x_{ij}\le y_i\) (cota 311 = óptimo) frente a \(\sum_jx_{ij}\le ny_i\) (cota 212.5).</div></details>
+
+<details><summary>9. ¿Cómo se escoge la M en una restricción de M grande y qué pasa si es muy grande o muy pequeña?</summary><div>
+Debe ser una cota superior válida del lado izquierdo cuando la restricción está «apagada» (capacidad, demanda, horizonte). Si es muy pequeña, elimina soluciones factibles (el modelo queda mal). Si es muy grande, la relajación es débil (la binaria puede valer casi 0 y aun así permitir \(x\) grande), el árbol crece y aparecen problemas numéricos.</div></details>
+
+<details><summary>10. ¿Qué es una desigualdad válida? Da un ejemplo.</summary><div>
+Una restricción que satisfacen todas las soluciones enteras factibles. Si además corta la solución fraccionaria actual, es un plano de corte. Ejemplo: en la mochila \(5x_1+7x_2+4x_3+3x_4\le14\), los objetos 1, 2 y 3 no caben juntos, luego \(x_1+x_2+x_3\le2\) es válida y corta \((1,1,0.5,0)\).</div></details>
+
+<details><summary>11. Diferencia entre búsqueda en profundidad y mejor cota en ramificación y acotamiento.</summary><div>
+Profundidad: encuentra rápido soluciones enteras (incumbentes), usa poca memoria y puede explorar ramas malas. Mejor cota: siempre expande el nodo más prometedor, mejora rápidamente la cota global y minimiza el número de nodos, pero tarda en encontrar incumbentes y usa más memoria. Los solvers combinan ambas.</div></details>
+
+<details><summary>12. ¿Para qué sirve dar una solución inicial (arranque en caliente) al solver?</summary><div>
+Da un incumbente desde el inicio, que permite podar por cota de inmediato. Además garantiza tener una solución factible si se acaba el tiempo y sirve como punto de partida para las heurísticas internas (búsqueda local, RINS). En el Taller 4: heurística equipo00 → arranque de la PLEM.</div></details>
+
+<details><summary>13. ¿Por qué no hay precios sombra «de verdad» en un PLEM?</summary><div>
+La función de valor de un PE en función de \(b\) es escalonada y no convexa; no hay dualidad fuerte. Los duales del modelo fijado (enteras fijas) solo valen localmente, mientras la parte entera no cambie. Para decidir hay que volver a resolver escenarios.</div></details>
+
+<details><summary>14. ¿Por qué la PE es más difícil que la PL si «tiene menos soluciones»?</summary><div>
+La PL tiene una región convexa: un óptimo local es global y el Simplex se mueve por vértices adyacentes con un criterio de optimalidad local (costos reducidos). La región entera es un conjunto discreto no convexo: no hay un criterio local de optimalidad, el número de combinaciones crece como \(2^n\) y el problema es NP-difícil.</div></details>
+
+<details><summary>15. ¿Qué es un subtour y cómo se elimina?</summary><div>
+Un ciclo que no pasa por todos los nodos (o por el depósito). El modelo de asignación lo permite. Se elimina con MTZ (\(u_i-u_j+(n-1)x_{ij}\le n-2\): variables de orden, \(O(n^2)\) restricciones, relajación débil) o con DFJ (\(\sum_{i,j\in S}x_{ij}\le|S|-1\): exponenciales, pero más fuertes; se agregan como cortes cuando se violan).</div></details>
+
+<details><summary>16. ¿Cuándo usar programación dinámica en vez de PLEM?</summary><div>
+Cuando el problema tiene estructura por etapas con un estado pequeño (mochila con capacidad moderada, secuencias de pocos trabajos, inventarios por periodos). La PD tiene un esfuerzo predecible \(O(\#\text{estados}\times\#\text{decisiones})\). Si el estado explota (\(2^n\) subconjuntos con \(n\) grande, o una capacidad enorme), conviene la PLEM con buenas cotas.</div></details>
+
+<details><summary>17. ¿Qué significa que la mochila por PD sea pseudopolinomial?</summary><div>
+Su complejidad \(O(nb)\) depende del valor numérico de \(b\), no del número de bits para escribirlo. Si \(b\) se duplica, el trabajo se duplica, aunque la entrada solo crezca un bit. Es la misma idea que \(O(|E|\,|f^*|)\) en Ford–Fulkerson.</div></details>
+
+<details><summary>18. En el problema de corte, ¿por qué se modela por patrones y no pieza por pieza?</summary><div>
+Porque la formulación por patrones tiene una relajación mucho más fuerte (cercana al óptimo entero) y evita la enorme simetría de asignar piezas a rollos idénticos. La dificultad es el número de patrones posibles; se maneja con una lista dada (Taller 4) o con generación de columnas (el subproblema de precio es una mochila).</div></details>
+
+<details><summary>19. Si al relajar obtengo una solución entera, ¿necesito ramificar?</summary><div>
+No. Es óptima para el PE porque es factible para él y alcanza la cota.</div></details>
+
+<details><summary>20. ¿Cómo verificas que una solución de PLEM reportada por el software es correcta?</summary><div>
+Sustituyes la solución en cada restricción (factibilidad), recalculas el objetivo a mano o con otro código, revisas las unidades, compruebas que las variables enteras son realmente enteras (no 0.9999997), revisas que las binarias apagadas impliquen variables en 0, y comparas con la cota (\(z_D\le z\le z_P\)). En el Taller 4 eso hacía <code>validador.py</code>, independiente del solver.</div></details>
+
+<details><summary>21. ¿Qué habría cambiado si el peso mínimo por arco fuera 0 en el Taller 4?</summary><div>
+Las binarias \(z_{ij}\) sobrarían (no hay costo fijo de arco): la parte de reparto sería un transporte multiproducto con producción entera. Sería más fácil, con una relajación más fuerte, y la solución podría usar muchos arcos con envíos pequeños. Con \(W_{\min}>0\) se consolidan envíos (ejemplo análogo en 4.6: el lote mínimo cambia el óptimo de 480 a 495).</div></details>
+
+<details><summary>22. ¿Qué es la simetría y por qué perjudica?</summary><div>
+Cuando hay objetos idénticos (camiones, máquinas, rollos), muchas soluciones son la misma con etiquetas permutadas. Ramificar sobre una no elimina sus copias: el árbol se multiplica. Se rompe con restricciones de orden (\(y_1\ge y_2\ge\dots\)) o con formulaciones agregadas (patrones en lugar de rollos individuales).</div></details>
+
+<details><summary>23. ¿Por qué el makespan se modela con \(C_{\max}\ge\) carga de cada máquina?</summary><div>
+\(\max\) no es lineal. Minimizar \(C_{\max}\) sujeto a \(C_{\max}\ge g_i\) para todo \(i\) hace que en el óptimo \(C_{\max}=\max_i g_i\): el solver lo empuja hacia abajo hasta tocar la carga mayor.</div></details>
+
+<details><summary>24. ¿Por qué el costo fijo se modela minimizando con \(x\le My\) y no hace falta \(y\le x\)?</summary><div>
+Si \(x=0\), la minimización elige \(y=0\) porque \(f>0\) (no hay incentivo para pagar el fijo sin usarlo). Solo si el objetivo pudiera premiar \(y=1\) (por ejemplo, maximización con \(y\) en otra restricción) habría que agregar \(x\ge\varepsilon y\) o \(x\ge Ly\).</div></details>
+
+<details><summary>25. ¿Ramificación y acotamiento sirve en minimización? ¿Qué cambia?</summary><div>
+Sí. Las cotas se invierten: el PL relajado da cotas inferiores, el incumbente es la cota superior y se poda si \(z_{PL}\ge z^*\) (o \(\lceil z_{PL}\rceil\ge z^*\) con coeficientes enteros).</div></details>
+
+<details><summary>26. ¿Qué diferencia hay entre una heurística y un método exacto? ¿Cuándo es aceptable una heurística?</summary><div>
+El método exacto (ramificación y acotamiento) garantiza el óptimo, o un gap conocido si se detiene antes. La heurística (voraz, LPT, recocido simulado) da una buena solución rápido, pero sin garantía ni cota. Es aceptable cuando el tiempo es limitado, como solución inicial o cuando el tamaño impide el método exacto; lo ideal es combinarlas y reportar la cota del modelo.</div></details>
+
+<details><summary>27. ¿Por qué en el ejemplo de la oficina postal basta encontrar una solución con 23 empleados?</summary><div>
+La relajación da 22.33 (cota inferior). Como el número de empleados es entero, el óptimo es \(\ge\lceil22.33\rceil=23\). Cualquier solución factible con 23 alcanza la cota y es óptima.</div></details>
+
+<details><summary>28. ¿Qué es el presolve?</summary><div>
+Una etapa previa del solver que simplifica el modelo: elimina variables fijas o dominadas y restricciones redundantes, ajusta coeficientes (reduce las \(M\)) y detecta infactibilidades. En el Taller 4, HiGHS reducía de 3 070 columnas a 2 520.</div></details>
+
+<details><summary>29. Ventaja y desventaja de un modelo integrado frente a una descomposición en etapas (fábrica → reparto).</summary><div>
+Integrado: puede encontrar el óptimo global y captura los compromisos entre etapas, pero es grande y difícil (gap alto en el tiempo disponible). Descompuesto: cada parte es más pequeña y rápida, pero las decisiones de la primera etapa se toman sin ver el costo de la segunda, así que se puede perder el óptimo global.</div></details>
+
+<details><summary>30. ¿Qué significa que la región del PL sea «acotada y no vacía» y qué garantiza en un PE?</summary><div>
+En la PL garantiza un óptimo finito. En el PE, si la región entera es no vacía y acotada, el número de soluciones enteras es finito, así que existe un óptimo y la ramificación y acotamiento termina en un número finito de pasos.</div></details>
+
+<!-- ===================================================== -->
+<h2 id="ejercicios">10. Ejercicios de modelado (con solución paso a paso)</h2>
+<p>Hazlos con el reloj: 15 a 20 minutos cada uno. Escribe conjuntos, parámetros, variables con unidades, objetivo, restricciones y supuestos, y solo después abre la solución.</p>
+
+<h4>Ejercicio 1 — Selección de proyectos con lógica</h4>
+<p>Una empresa evalúa 6 proyectos. VPN (millones): 15, 20, 12, 18, 9, 14. Inversión (millones): 6, 8, 5, 7, 4, 6. Presupuesto: 22. Condiciones: (a) a lo sumo uno de los proyectos 1 y 2; (b) el 4 solo si se hace el 3; (c) si se hacen el 5 y el 6, entonces se debe hacer el 1; (d) se deben hacer al menos 3 proyectos.</p>
+<details><summary>Ver solución</summary><div>
+<p><strong>Conjunto:</strong> \(J=\{1,\dots,6\}\). <strong>Parámetros:</strong> \(v_j\) VPN [M$], \(a_j\) inversión [M$], \(B=22\). <strong>Variable:</strong> \(x_j=1\) si se ejecuta el proyecto \(j\).</p>
+\[
+\begin{aligned}
+\text{maximizar } z&=15x_1+20x_2+12x_3+18x_4+9x_5+14x_6\\
+\text{sujeto a }\quad&6x_1+8x_2+5x_3+7x_4+4x_5+6x_6\le22&&\text{(presupuesto)}\\
+&x_1+x_2\le1&&\text{(a)}\\
+&x_4\le x_3&&\text{(b)}\\
+&x_5+x_6-1\le x_1&&\text{(c)}\\
+&\textstyle\sum_j x_j\ge3&&\text{(d)}\\
+&x_j\in\{0,1\}
+\end{aligned}
+\]
+<p>Comprueba (c): solo con \(x_5=x_6=1\) el lado izquierdo vale 1 y obliga \(x_1=1\). <strong>Supuestos:</strong> proyectos indivisibles, VPN independientes entre sí, presupuesto de un solo periodo.</p>
+</div></details>
+
+<h4>Ejercicio 2 — Plantas con capacidad y costo fijo</h4>
+<p>Se pueden abrir hasta 4 centros de distribución (CD) con costo fijo mensual \(f_i\) y capacidad \(K_i\) unidades. Hay 10 clientes con demanda \(d_j\). Costo de enviar una unidad: \(c_{ij}\). Se exige abrir como máximo 2 CD y, si se abre el CD 3, también el CD 1. Cada cliente debe ser atendido por un solo CD.</p>
+<details><summary>Ver solución</summary><div>
+<p><strong>Variables:</strong> \(y_i=1\) si se abre el CD \(i\); \(x_{ij}=1\) si el cliente \(j\) es atendido por el CD \(i\) (atención única, por eso binaria).</p>
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_i f_iy_i+\sum_i\sum_j c_{ij}d_jx_{ij}\quad[\text{COP/mes}]\\
+\text{sujeto a }\quad&\sum_i x_{ij}=1&&\forall j\ \text{(cada cliente, un CD)}\\
+&\sum_j d_jx_{ij}\le K_iy_i&&\forall i\ \text{(capacidad solo si está abierto)}\\
+&x_{ij}\le y_i&&\forall i,j\ \text{(fortalecimiento)}\\
+&\sum_i y_i\le2,\qquad y_3\le y_1\\
+&x_{ij},y_i\in\{0,1\}
+\end{aligned}
+\]
+<p><strong>Por qué \(x_{ij}\) es binaria:</strong> la condición de fuente única. Sin ella, \(x_{ij}\in[0,1]\) (fracción de la demanda) sería suficiente. <strong>Por qué \(x_{ij}\le y_i\):</strong> es redundante con la capacidad para las soluciones enteras, pero mejora mucho la relajación (sección 4.5).</p>
+</div></details>
+
+<h4>Ejercicio 3 — Producción con lote mínimo y «si-entonces»</h4>
+<p>Una planta fabrica 3 productos con ganancia unitaria \(g_k\), horas por unidad \(h_k\) (disponibles \(H\)) y materia prima por unidad \(r_k\) (disponible \(R\)). Si se fabrica un producto, deben fabricarse al menos 50 unidades. Si se fabrica el producto 1, entonces no se puede fabricar el 3. Arrancar la línea de cada producto cuesta \(S_k\).</p>
+<details><summary>Ver solución</summary><div>
+<p><strong>Variables:</strong> \(x_k\ge0\) unidades del producto \(k\); \(y_k=1\) si se fabrica \(k\). Cota: \(U_k=\min(H/h_k,R/r_k)\).</p>
+\[
+\begin{aligned}
+\text{maximizar } z&=\sum_k\left(g_kx_k-S_ky_k\right)\\
+\text{sujeto a }\quad&\sum_k h_kx_k\le H,\qquad \sum_k r_kx_k\le R\\
+&50\,y_k\le x_k\le U_k\,y_k&&\forall k\ \text{(lote mínimo y activación)}\\
+&y_1+y_3\le1&&\text{(1 excluye a 3)}\\
+&x_k\ge0,\ y_k\in\{0,1\}
+\end{aligned}
+\]
+<p>Aquí sí hace falta \(x_k\ge50y_k\) además de \(x_k\le U_ky_k\): si no estuviera, el modelo podría fabricar 10 unidades. <strong>Caso límite:</strong> si \(U_k\lt50\), entonces \(y_k=0\) obligatoriamente.</p>
+</div></details>
+
+<h4>Ejercicio 4 — Programación en una máquina con fechas de entrega</h4>
+<p>Cinco pedidos con duración \(p_j\), fecha de entrega \(d_j\) y penalización \(w_j\) por hora de retraso. El pedido 2 debe terminar antes de empezar el 4. Ningún pedido puede empezar antes de su fecha de liberación \(r_j\).</p>
+<details><summary>Ver solución</summary><div>
+<p><strong>Variables:</strong> \(s_j\ge0\) inicio [h]; \(T_j\ge0\) tardanza [h]; \(y_{jk}=1\) si \(j\) precede a \(k\) (\(j\lt k\)). \(M=\max_j r_j+\sum_jp_j\).</p>
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_j w_jT_j\\
+\text{sujeto a }\quad&s_j+p_j\le s_k+M(1-y_{jk})&&\forall j\lt k\\
+&s_k+p_k\le s_j+My_{jk}&&\forall j\lt k\\
+&T_j\ge s_j+p_j-d_j&&\forall j\\
+&s_j\ge r_j&&\forall j\\
+&s_4\ge s_2+p_2&&\text{(precedencia)}\\
+&s_j,T_j\ge0,\ y_{jk}\in\{0,1\}
+\end{aligned}
+\]
+<p>\(T_j\ge0\) junto con \(T_j\ge C_j-d_j\) modela \(T_j=\max(0,C_j-d_j)\) porque se minimiza con \(w_j>0\).</p>
+</div></details>
+
+<h4>Ejercicio 5 — Ruteo de un camión de reparto</h4>
+<p>Un camión sale del centro de distribución, visita 8 tiendas una vez cada una y vuelve. Se conoce la matriz de tiempos \(t_{ij}\). La tienda 5 debe visitarse antes que la tienda 7.</p>
+<details><summary>Ver solución</summary><div>
+<p>TSP con MTZ (nodo 1 = CD, \(n=9\)). \(u_i\in[2,n]\) es la posición de visita.</p>
+\[
+\begin{aligned}
+\text{minimizar } z&=\sum_i\sum_{j\ne i}t_{ij}x_{ij}\\
+\text{sujeto a }\quad&\sum_{j\ne i}x_{ij}=1,\ \sum_{j\ne i}x_{ji}=1&&\forall i\\
+&u_i-u_j+(n-1)x_{ij}\le n-2&&\forall i\ne j,\ i,j\ge2\\
+&u_5+1\le u_7&&\text{(precedencia)}\\
+&2\le u_i\le n,\quad x_{ij}\in\{0,1\}
+\end{aligned}
+\]
+<p>Las variables MTZ sirven además para modelar precedencias de visita. Con dos o más camiones de capacidad \(Q\) se pasa al CVRP (4.12).</p>
+</div></details>
+
+<h4>Ejercicio 6 — Expansión de capacidad (disyunción)</h4>
+<p>Una planta puede operar en el modo normal (capacidad 1000 unidades, costo 5 por unidad) o en el modo ampliado (capacidad 1800 unidades, costo 6 por unidad y costo fijo de 2000). Debe atender una demanda \(D\). Modela la elección del modo.</p>
+<details><summary>Ver solución</summary><div>
+<p><strong>Variables:</strong> \(x_1\) producción en modo normal, \(x_2\) en modo ampliado, \(\delta=1\) si se usa el modo ampliado (uno u otro, no ambos).</p>
+\[
+\begin{aligned}
+\text{minimizar } z&=5x_1+6x_2+2000\,\delta\\
+\text{sujeto a }\quad&x_1+x_2=D\\
+&x_1\le1000\,(1-\delta)\\
+&x_2\le1800\,\delta\\
+&x_1,x_2\ge0,\ \delta\in\{0,1\}
+\end{aligned}
+\]
+<p>Con \(\delta=0\) solo hay modo normal (\(\le1000\)); con \(\delta=1\) solo ampliado (\(\le1800\)). <strong>¿Qué habría cambiado…?</strong> Si \(D\le1000\), nunca conviene \(\delta=1\) (cuesta más por unidad y tiene costo fijo). Si \(D>1000\), es obligatorio \(\delta=1\). Si \(D>1800\), el modelo es infactible: el solver lo reporta y hay que revisar el supuesto de que no se puede tercerizar.</p>
+</div></details>
+
+<h4>Ejercicio 7 — Ramificación y acotamiento a mano</h4>
+<p>Resuelve por ramificación y acotamiento (método gráfico en cada nodo): maximizar \(z=5x_1+4x_2\) sujeto a \(x_1+x_2\le5\), \(10x_1+6x_2\le45\), \(x_1,x_2\in\mathbb{Z}_+\).</p>
+<details><summary>Ver solución</summary><div>
+<ol>
+<li><strong>SP1:</strong> intersección de \(x_1+x_2=5\) y \(10x_1+6x_2=45\): \(10x_1+6(5-x_1)=45\Rightarrow4x_1=15\Rightarrow x_1=3.75,\ x_2=1.25\); \(z=18.75+5=23.75\). Otros vértices: \((4.5,0)\) con \(z=22.5\) y \((0,5)\) con \(z=20\). Óptimo \((3.75,1.25)\), \(z=23.75\). Se ramifica \(x_1\).</li>
+<li><strong>SP2 (\(x_1\ge4\)):</strong> \(6x_2\le45-40=5\Rightarrow x_2\le0.833\). Con \(x_1=4\): \(x_2=0.833\), \(z=20+3.33=23.33\). (Con \(x_1=4.5\), \(x_2=0\), \(z=22.5\) es peor.) Se ramifica \(x_2\).</li>
+<li><strong>SP4 (\(x_1\ge4,x_2\ge1\)):</strong> \(10(4)+6(1)=46>45\): infactible.</li>
+<li><strong>SP5 (\(x_1\ge4,x_2=0\)):</strong> \(x_1\le4.5\Rightarrow(4.5,0)\), \(z=22.5\). Se ramifica \(x_1\).</li>
+<li><strong>SP6 (\(x_1\ge5\)):</strong> \(10(5)=50>45\): infactible.</li>
+<li><strong>SP7 (\(x_1=4,x_2=0\)):</strong> \(z=20\). Entera → incumbente \(z^*=20\).</li>
+<li><strong>SP3 (\(x_1\le3\)):</strong> \(x_1=3\), \(x_2=2\) (por \(x_1+x_2\le5\); \(30+12=42\le45\)): \(z=15+8=23\). Entera y \(23>20\) → nuevo incumbente \(z^*=23\).</li>
+<li>No quedan nodos abiertos. <strong>Óptimo: \(x=(3,2)\), \(z^*=23\).</strong> (Comprobación: \((4,0)\) da 20, \((3,2)\) da 23, \((2,3)\) da 22, \((0,5)\) da 20.)</li>
+</ol>
+<p>Observa que si se hubiera explorado SP3 primero (\(z=23\)), SP2 (23.33, con \(\lfloor23.33\rfloor=23\le23\)) se habría podado de inmediato por cota entera: el orden de exploración cambia el número de nodos.</p>
+</div></details>
+
+<!-- ===================================================== -->
+<h2 id="errores">11. Errores frecuentes y lista de chequeo para el examen</h2>
+<div class="grid2">
+<div class="box warn"><span class="t">Errores frecuentes</span>
+<ul>
+<li>No definir qué significa \(y=1\) y qué significa \(y=0\).</li>
+<li>Olvidar el «\(\forall\)» o el rango de los índices.</li>
+<li>Usar \(M\) sin decir cuánto vale ni por qué es válida.</li>
+<li>Escribir no linealidades: \(x\cdot y\), \(\max\), \(\min\), \(|x|\), \(\text{si } x>0\) dentro del modelo sin linealizar.</li>
+<li>Variables sin unidades o términos del objetivo con unidades distintas (g vs. kg).</li>
+<li>Poner costo fijo con \(x\le My\) pero olvidar el lote mínimo cuando el enunciado lo pide.</li>
+<li>En ramificación y acotamiento: podar un nodo cuya cota todavía supera al incumbente, o confundir el sentido de las cotas en minimización.</li>
+<li>Decir «el solver dio el óptimo» cuando terminó por límite de tiempo: hay que reportar el gap.</li>
+<li>Declarar enteras las variables de un transporte puro (no es un error, pero muestra que no se conoce la unimodularidad).</li>
+</ul>
+</div>
+<div class="box idea"><span class="t">Lista de chequeo antes de entregar</span>
+<ol>
+<li>¿Conjuntos e índices definidos?</li>
+<li>¿Parámetros con unidades?</li>
+<li>¿Variables con unidades, dominio y significado (incluye 0 y 1)?</li>
+<li>¿Objetivo con sentido (min/max) y unidades consistentes?</li>
+<li>¿Cada restricción tiene nombre y cuantificador?</li>
+<li>¿Cada condición del enunciado tiene su restricción? (Táchalas una por una.)</li>
+<li>¿Las \(M\) son válidas y ajustadas?</li>
+<li>¿Revisaste los casos \(y=0\) / \(y=1\)?</li>
+<li>¿Escribiste los supuestos?</li>
+<li>¿Puedes explicar por qué cada variable es entera, binaria o continua?</li>
+</ol>
+</div>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="formulario">12. Formulario de una página</h2>
+<table>
+<tr><th>Concepto</th><th>Fórmula / regla</th></tr>
+<tr><td>Cota de la relajación</td><td>max: \(z_{PE}\le z_{PL}\); min: \(z_{PE}\ge z_{PL}\)</td></tr>
+<tr><td>Gap</td><td>\(|z_P-z_D|/|z_P|\); \(z_D\le z^*\le z_P\) (min)</td></tr>
+<tr><td>Ramificar sobre \(x_j=\bar x_j\)</td><td>\(x_j\le\lfloor\bar x_j\rfloor\) ∨ \(x_j\ge\lceil\bar x_j\rceil\)</td></tr>
+<tr><td>Poda</td><td>infactible · cota (\(z_{PL}\le z^*\), o \(\lfloor z_{PL}\rfloor\le z^*\)) · entera</td></tr>
+<tr><td>Costo fijo</td><td>\(f\,y+c\,x\), \(x\le My\)</td></tr>
+<tr><td>Lote mínimo / semicontinua</td><td>\(Ly\le x\le Uy\)</td></tr>
+<tr><td>Una u otra</td><td>\(f(x)\le My\), \(g(x)\le M(1-y)\)</td></tr>
+<tr><td>Si \(f(x)>0\) entonces \(g(x)\ge0\)</td><td>\(-g(x)\le My\), \(f(x)\le M(1-y)\)</td></tr>
+<tr><td>\(k\) de \(m\) restricciones</td><td>\(g_i(x)\le b_i+M(1-y_i)\), \(\sum y_i\ge k\)</td></tr>
+<tr><td>Implicación \(A\Rightarrow B\)</td><td>\(y_A\le y_B\)</td></tr>
+<tr><td>\(A\wedge B\Rightarrow C\)</td><td>\(y_A+y_B-1\le y_C\)</td></tr>
+<tr><td>\(w=y_1y_2\)</td><td>\(w\le y_1,\ w\le y_2,\ w\ge y_1+y_2-1,\ w\ge0\)</td></tr>
+<tr><td>\(w=y\,x\), \(0\le x\le U\)</td><td>\(w\le Uy,\ w\le x,\ w\ge x-U(1-y),\ w\ge0\)</td></tr>
+<tr><td>Valores discretos</td><td>\(x=\sum_kv_k\delta_k\), \(\sum_k\delta_k=1\)</td></tr>
+<tr><td>Min-max</td><td>min \(C\), \(C\ge g_i(x)\ \forall i\)</td></tr>
+<tr><td>Disyuntiva de máquina</td><td>\(s_j+p_j\le s_k+M(1-y_{jk})\), \(s_k+p_k\le s_j+My_{jk}\)</td></tr>
+<tr><td>MTZ (TSP)</td><td>\(u_i-u_j+(n-1)x_{ij}\le n-2\), \(i,j\ge2\)</td></tr>
+<tr><td>MTZ de carga (CVRP)</td><td>\(u_j\ge u_i+q_j-Q(1-x_{ij})\), \(q_i\le u_i\le Q\)</td></tr>
+<tr><td>Fortalecer la localización</td><td>\(x_{ij}\le y_i\) en lugar de \(\sum_jx_{ij}\le ny_i\)</td></tr>
+<tr><td>Desigualdad de cobertura</td><td>\(\sum_{j\in C}a_j>b\Rightarrow\sum_{j\in C}x_j\le|C|-1\)</td></tr>
+<tr><td>PD mochila</td><td>\(f_k(c)=\max\{f_{k-1}(c),\ c_k+f_{k-1}(c-a_k)\}\), \(O(nb)\)</td></tr>
+<tr><td>PD intervalos</td><td>\(\text{OPT}(j)=\max\{v_j+\text{OPT}(p(j)),\ \text{OPT}(j-1)\}\)</td></tr>
+<tr><td>PD secuencia</td><td>\(f(S)=\min_{j\in S}\{f(S\setminus j)+\max(0,P(S)-d_j)\}\)</td></tr>
+<tr><td>Integralidad gratis</td><td>Matriz totalmente unimodular + \(b\) entero (transporte, asignación, MCFP)</td></tr>
+</table>
+
+<p class="small" style="margin-top:40px">Fuentes revisadas en Classroom: Programa de la asignatura 2026-II, diapositivas «Optimización de Flujo sobre Redes» (G. A. Bula), anuncios del Tablón, enunciados del Taller 4 (fase eliminatoria y fase 2) y documento de modelos PLEM del equipo 02. Ejemplos clásicos adaptados de Winston, cap. 9. Todos los resultados numéricos se comprobaron con HiGHS.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,259 @@
+instancia E3-S1972-M10N50  ronda integrado  sitios 10 clientes 50 piezas 20 patrones 100  Wmin 50 kg
+Running HiGHS 1.16.1 (git hash: ae2dc9e): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+modelo: 3070 variables, 3007 restricciones, 100/100 patrones no dominados
+arranque: equipo00 durante 20 s ...
+busqueda local: 10395 iteraciones, violacion final 0
+>>> [   20.3s] equipo00: objetivo 54,160,590.677 VALIDA -> equipo02_rerun.json
+arranque en caliente: HighsStatus.kOk
+MIP completo: hasta 833 s con 12 hilos; luego LNS hasta completar 2380 s
+MIP has 3007 rows; 3070 cols; 21060 nonzeros; 3070 integer variables (500 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 4e+05]
+  Cost    [3e+02, 4e+05]
+  Bound   [1e+00, 7e+01]
+  RHS     [1e+00, 3e+02]
+Assessing feasibility of MIP solution using primal feasibility and integrality tolerances of 1e-06: feasible
+Presolving model
+3007 rows, 3070 cols, 21060 nonzeros 0s
+1982 rows, 2520 cols, 17890 nonzeros 0s
+Presolve reductions: rows 1982(-1025); columns 2520(-550); nonzeros 17890(-3170) 
+
+Solving MIP model with:
+   1982 rows
+   2520 cols (500 binary, 2020 integer, 0 implied int., 0 continuous, 0 domain fixed)
+   17890 nonzeros
+   Thread count: 6 available cores, 12 logical processors, using up to 12 workers across 12 threads.
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               54160590.677     100.00%        0      0      0         0     0.2s
+         0       0         0   0.00%   45868551.01658  54160590.677      15.31%        0      0      1      1240     0.3s
+         0       0         0   0.00%   45911048.45218  54160590.677      15.23%      516     83    101     10205     8.8s
+         1       2         1   0.00%   45920005.50458  54160590.677      15.22%      429     83    101     31166    19.1s
+       255     256        27   0.00%   45928816.52719  54160590.677      15.20%      523    138    101     78735    24.3s
+      1869    1846        61   0.00%   45935146.79376  54160590.677      15.19%      763    171    121    174076    29.8s
+>>> [   64.4s] HiGHS: objetivo 53,906,318.775 VALIDA -> equipo02_rerun.json
+ L    3190    3142        82   0.00%   45935146.79376  53906318.775      14.79%      763    181    121    390831    44.1s
+>>> [   64.4s] HiGHS: objetivo 53,322,986.702 VALIDA -> equipo02_rerun.json
+ L    3190    3142        82   0.00%   45935146.79376  53322986.702      13.85%      763    181    121    390831    44.1s
+>>> [   75.6s] HiGHS: objetivo 53,211,883.855 VALIDA -> equipo02_rerun.json
+ L    4502    4414       110   0.00%   45936649.95583  53211883.855      13.67%      926    197    182    539323    55.4s
+>>> [   75.6s] HiGHS: objetivo 52,614,430.402 VALIDA -> equipo02_rerun.json
+ L    4502    4414       110   0.00%   45936649.95583  52614430.402      12.69%      926    197    182    539323    55.4s
+>>> [   88.2s] HiGHS: objetivo 52,417,740.322 VALIDA -> equipo02_rerun.json
+ L    5729    5607       134   0.00%   45941646.1829   52417740.322      12.35%     1005    212    260    695687    67.9s
+>>> [   88.2s] HiGHS: objetivo 49,511,738.288 VALIDA -> equipo02_rerun.json
+ L    5729    5607       134   0.00%   45941646.1829   49511738.288       7.21%     1005    212    260    695687    67.9s
+      7164    7023       152   0.01%   45942836.3394   49511738.288       7.21%     1076    184    517    869538    82.7s
+      8451    8296       169   0.01%   45946896.21373  49511738.288       7.20%     1090    193    572     1053k    98.0s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2518 cols (498 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17882 nonzeros
+
+      8451       0         0   0.00%   45946896.21373  49511738.288       7.20%      190      0      0     1053k    98.2s
+      8451       0         0   0.00%   45946896.21373  49511738.288       7.20%      190    101      1     1054k    98.3s
+      8867     363        54   0.56%   45946896.21373  49511738.288       7.20%      468    151     88     1109k   103.5s
+     10494    1924       108   0.78%   45946896.21373  49511738.288       7.20%      547    161    296     1289k   112.4s
+     11831    3195       128   0.78%   45946896.21373  49511738.288       7.20%      603    163    386     1496k   131.2s
+     13065    4408       148   0.79%   45946896.21373  49511738.288       7.20%      682    175    427     1697k   148.1s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+     14281    5618       162   0.79%   45946896.21373  49511738.288       7.20%      751    169    538     1834k   155.0s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2517 cols (497 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17878 nonzeros
+
+     14281       0         0   0.00%   45946896.21373  49511738.288       7.20%      169      0      0     1834k   155.1s
+     14281       0         0   0.00%   45946896.21373  49511738.288       7.20%      169     98      1     1835k   155.3s
+     15178     874        50   0.00%   45946896.21373  49511738.288       7.20%      378    133     26     1943k   162.0s
+     17587    3253        85   0.00%   45946896.21373  49511738.288       7.20%      553    148    121     2114k   170.6s
+     18853    4497       104   0.00%   45946896.21373  49511738.288       7.20%      652    150    544     2247k   177.2s
+     20090    5708       125   0.00%   45946896.21373  49511738.288       7.20%      723    153    678     2477k   196.0s
+     21425    7032       141   0.00%   45946896.21373  49511738.288       7.20%      765    159    746     2744k   219.4s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2517 cols (497 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17878 nonzeros
+
+     21425       0         0   0.00%   45946896.21373  49511738.288       7.20%      159      0      0     2744k   219.5s
+     21425       0         0   0.00%   45946896.21373  49511738.288       7.20%      159    100      1     2745k   219.7s
+     21426       2         1   0.00%   45946896.21373  49511738.288       7.20%      178    113      1     2769k   229.2s
+     21428       4         3   0.00%   45952745.16382  49511738.288       7.19%      183    131      1     2808k   234.5s
+     21432       8         7   0.00%   45955663.68471  49511738.288       7.18%      200    139      1     2895k   241.3s
+     21440      16        15   0.00%   45956363.9538   49511738.288       7.18%      250    146      1     3044k   250.8s
+     21708     276        31   1.57%   45961277.20234  49511738.288       7.17%      367    170    184     3808k   286.2s
+     23481    1944       100   1.58%   45972788.51719  49511738.288       7.15%      479    179    382     3942k   293.2s
+     26071    4310       199   1.70%   45973610.03889  49511738.288       7.15%      623    190    747     4105k   301.6s
+     28773    6952       244   1.75%   45982297.78444  49511738.288       7.13%      704    179   1013     4282k   311.1s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2516 cols (496 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17875 nonzeros
+
+     30109       0         0   0.00%   45982495.52137  49511738.288       7.13%      183      0      0     4374k   316.1s
+     30109       0         0   0.00%   45982495.52137  49511738.288       7.13%      183     86      1     4375k   316.3s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+     31266    1052        90   3.32%   45982495.52137  49511738.288       7.13%      442    138    127     4487k   323.5s
+     32502    2196       138   3.35%   45982495.52137  49511738.288       7.13%      531    142    599     4635k   330.6s
+     35170    4624       255   3.40%   45982495.52137  49511738.288       7.13%      696    143   1619     4827k   340.9s
+     37742    6986       357   3.42%   45982523.66128  49511738.288       7.13%      850    149   3119     5011k   350.5s
+     39006    8127       419   3.42%   45985157.21136  49511738.288       7.12%      934    152   4331     5158k   357.6s
+     40343    9342       480   3.42%   45987528.23964  49511738.288       7.12%      995    157   5149     5257k   362.7s
+     41622   10470       550   3.42%   45987528.23964  49511738.288       7.12%     1046    166   6191     5353k   367.8s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2516 cols (496 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17875 nonzeros
+
+     42852       0         0   0.00%   45987528.23964  49511738.288       7.12%      142      0      0     5444k   372.6s
+     42852       0         0   0.00%   45987528.23964  49511738.288       7.12%      142     84      1     5445k   372.8s
+     43230     331        47  29.69%   45987528.23964  49511738.288       7.12%      375    146    224     5520k   380.4s
+     45010    2025       107  30.09%   45987528.23964  49511738.288       7.12%      517    132   1103     5724k   389.8s
+     46277    3147       178  30.09%   45987528.23964  49511738.288       7.12%      632    135   2651     5829k   394.9s
+     47490    4221       249  30.09%   45987528.23964  49511738.288       7.12%      757    145   4008     5936k   400.3s
+     48778    5389       308  30.10%   45987528.23964  49511738.288       7.12%      868    151   5321     6040k   405.4s
+     51216    7699       385  30.10%   45987528.23964  49511738.288       7.12%     1035    165   6761     6300k   417.6s
+     52455    8908       407  30.14%   45987528.23964  49511738.288       7.12%     1043    158   7300     6407k   423.4s
+     53710   10061       463  30.14%   45987528.23964  49511738.288       7.12%     1075    170   8488     6522k   429.2s
+     54952   11234       502  30.14%   45987528.23964  49511738.288       7.12%     1093    185   9321     6632k   434.9s
+     56218   12442       536  30.14%   45987528.23964  49511738.288       7.12%     1138    171   9967     6740k   440.4s
+     57437   13560       591  30.14%   45987528.23964  49511738.288       7.12%     1183    187   8312     6843k   445.7s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+     58665   14595       682  30.14%   45987648.299    49511738.288       7.12%     1302    171   7788     6967k   452.5s
+     59870   15690       740  30.14%   45987936.59845  49511738.288       7.12%     1372    183   9012     7099k   460.4s
+
+Restarting search from the root node
+Model after restart has 1982 rows, 2516 cols (496 bin., 2020 int., 0 impl., 0 cont., 0 dom.fix.), and 17875 nonzeros
+
+     59870       0         0   0.00%   45987936.59845  49511738.288       7.12%      182      0      0     7099k   460.6s
+     59870       0         0   0.00%   45987936.59845  49511738.288       7.12%      182     90      1     7099k   460.7s
+     60141     270        28   0.00%   45987936.59845  49511738.288       7.12%      392    155     71     7177k   467.4s
+     61905    1871       124   0.64%   45987936.59845  49511738.288       7.12%      645    160   1577     7387k   476.9s
+     63148    3001       180   0.64%   45987936.59845  49511738.288       7.12%      742    157   2731     7498k   482.6s
+     64431    4134       253   0.65%   45987936.59845  49511738.288       7.12%      871    162   4062     7606k   488.5s
+     65647    5116       368   0.77%   45987936.59845  49511738.288       7.12%     1006    184   6076     7972k   511.8s
+     68118    7268       529   0.80%   45987936.59845  49511738.288       7.12%     1124    162   9154     8477k   541.8s
+     69330    8331       604   0.80%   45987936.59845  49511738.288       7.12%     1176    166   7950     8968k   576.5s
+     70558    9423       673   0.80%   45987936.59845  49511738.288       7.12%     1238    168   9356     9386k   604.6s
+     73005   11532       841   0.80%   45987936.59845  49511738.288       7.12%     1349    160   9466     9901k   635.2s
+     74226   12559       935   0.80%   45987936.59845  49511738.288       7.12%     1349    164   8339    10283k   659.7s
+>>> [  709.7s] HiGHS: objetivo 49,024,664.757 VALIDA -> equipo02_rerun.json
+ L   76691   11743      1158   0.80%   45987936.59845  49024664.757       6.19%     1378    184   9939    10784k   689.9s
+     77902   12692      1285   0.80%   45987936.59845  49024664.757       6.19%     1492    189  10250    11241k   718.5s
+     80328   14531      1565   0.80%   45987936.59845  49024664.757       6.19%     1672    198  11849    11804k   752.6s
+     82770   16485      1801   0.80%   45987936.59845  49024664.757       6.19%     1760    198  11401    12034k   761.0s
+     83986   17367      1960   0.80%   45987936.59845  49024664.757       6.19%     1838    205  12038    12239k   768.6s
+     86411   19113      2291   0.80%   45987936.59845  49024664.757       6.19%     1965    224  12406    12471k   776.7s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+     87620   19841      2530   0.80%   45987936.59845  49024664.757       6.19%     2106    231  14792    12959k   808.9s
+     90063   21389      2967   0.80%   45987936.59845  49024664.757       6.19%     2352    213  17583    13213k   818.7s
+     92488   23038      3353   0.80%   45987936.59845  49024664.757       6.19%     2500    209  19678    13457k   828.2s
+     93704   23904      3527   0.80%   45987936.59845  49024664.757       6.19%     2500    225  19678    13587k   833.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      49024664.757
+  Dual bound        45987936.5985
+  Gap               6.19% (tolerance: 0%)
+  P-D integral      63.43
+  Solution status   feasible
+                    49024664.757 (objective)
+                    4.26325641456e-14 (integrality violation)
+  Timing            832.97
+                    26.05 (Presolve)
+                        MIP    time [calls] = 0.12 [1]
+                        subMIP time [calls] = 25.92 [1098]
+                    806.77 (Solve)
+                        MIP    time [calls] = 521.28 [1]
+                        subMIP time [calls] = 285.48 [1038]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [1098]
+  Max sub-MIP depth 16
+  Nodes             93704
+  Repair LPs        0
+  LP iterations     13587653
+                    2062398 (strong br.)
+                    146965 (separation)
+                    3901623 (heuristics)
+
+estado MIP completo: Time limit reached
+LNS: 1547 s, subproblemas de hasta 30 s
+>>> [  887.3s] HiGHS: objetivo 48,930,922.815 VALIDA -> equipo02_rerun.json
+>>> [  973.6s] HiGHS: objetivo 48,919,522.815 VALIDA -> equipo02_rerun.json
+>>> [  974.5s] HiGHS: objetivo 48,773,722.815 VALIDA -> equipo02_rerun.json
+>>> [ 1021.5s] HiGHS: objetivo 48,710,965.469 VALIDA -> equipo02_rerun.json
+>>> [ 1066.3s] HiGHS: objetivo 48,667,765.469 VALIDA -> equipo02_rerun.json
+>>> [ 1067.7s] HiGHS: objetivo 48,660,565.469 VALIDA -> equipo02_rerun.json
+>>> [ 1071.8s] HiGHS: objetivo 48,650,290.237 VALIDA -> equipo02_rerun.json
+>>> [ 1071.8s] HiGHS: objetivo 48,644,890.237 VALIDA -> equipo02_rerun.json
+>>> [ 1071.8s] HiGHS: objetivo 48,643,090.237 VALIDA -> equipo02_rerun.json
+>>> [ 1071.8s] HiGHS: objetivo 48,641,290.237 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,630,381.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,628,043.449 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,623,181.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,619,043.449 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,614,181.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,612,381.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,605,181.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.0s] HiGHS: objetivo 48,603,381.981 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,559,965.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,554,565.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,547,365.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,541,965.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,540,165.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.1s] HiGHS: objetivo 48,532,965.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.2s] HiGHS: objetivo 48,527,565.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.2s] HiGHS: objetivo 48,525,765.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.2s] HiGHS: objetivo 48,523,965.469 VALIDA -> equipo02_rerun.json
+>>> [ 1072.3s] HiGHS: objetivo 48,522,165.469 VALIDA -> equipo02_rerun.json
+>>> [ 1253.0s] HiGHS: objetivo 48,513,571.825 VALIDA -> equipo02_rerun.json
+>>> [ 1253.9s] HiGHS: objetivo 48,431,519.708 VALIDA -> equipo02_rerun.json
+>>> [ 1269.1s] HiGHS: objetivo 48,409,652.226 VALIDA -> equipo02_rerun.json
+>>> [ 1355.7s] HiGHS: objetivo 48,406,997.670 VALIDA -> equipo02_rerun.json
+>>> [ 1439.8s] HiGHS: objetivo 48,405,859.134 VALIDA -> equipo02_rerun.json
+>>> [ 1439.8s] HiGHS: objetivo 48,405,017.694 VALIDA -> equipo02_rerun.json
+>>> [ 1458.0s] HiGHS: objetivo 48,401,666.238 VALIDA -> equipo02_rerun.json
+>>> [ 1458.0s] HiGHS: objetivo 48,389,387.930 VALIDA -> equipo02_rerun.json
+>>> [ 1458.0s] HiGHS: objetivo 48,294,503.404 VALIDA -> equipo02_rerun.json
+>>> [ 1592.8s] HiGHS: objetivo 48,227,032.768 VALIDA -> equipo02_rerun.json
+>>> [ 1597.1s] HiGHS: objetivo 48,144,990.129 VALIDA -> equipo02_rerun.json
+>>> [ 1641.7s] HiGHS: objetivo 48,103,220.538 VALIDA -> equipo02_rerun.json
+>>> [ 1641.7s] HiGHS: objetivo 48,051,856.887 VALIDA -> equipo02_rerun.json
+>>> [ 1733.9s] HiGHS: objetivo 47,999,409.783 VALIDA -> equipo02_rerun.json
+>>> [ 1832.9s] HiGHS: objetivo 47,998,509.783 VALIDA -> equipo02_rerun.json
+>>> [ 1917.7s] HiGHS: objetivo 47,971,761.020 VALIDA -> equipo02_rerun.json
+>>> [ 1923.8s] HiGHS: objetivo 47,947,658.401 VALIDA -> equipo02_rerun.json
+>>> [ 1930.6s] HiGHS: objetivo 47,942,547.059 VALIDA -> equipo02_rerun.json
+>>> [ 1930.6s] HiGHS: objetivo 47,777,433.084 VALIDA -> equipo02_rerun.json
+>>> [ 1980.6s] HiGHS: objetivo 47,754,642.400 VALIDA -> equipo02_rerun.json
+>>> [ 1980.6s] HiGHS: objetivo 47,747,077.228 VALIDA -> equipo02_rerun.json
+>>> [ 1987.2s] HiGHS: objetivo 47,726,379.304 VALIDA -> equipo02_rerun.json
+>>> [ 1991.6s] HiGHS: objetivo 47,711,356.418 VALIDA -> equipo02_rerun.json
+>>> [ 1998.2s] HiGHS: objetivo 47,702,312.878 VALIDA -> equipo02_rerun.json
+>>> [ 2007.9s] HiGHS: objetivo 47,701,177.351 VALIDA -> equipo02_rerun.json
+>>> [ 2102.6s] HiGHS: objetivo 47,695,358.033 VALIDA -> equipo02_rerun.json
+>>> [ 2240.8s] HiGHS: objetivo 47,667,895.629 VALIDA -> equipo02_rerun.json
+>>> [ 2242.8s] HiGHS: objetivo 47,664,072.025 VALIDA -> equipo02_rerun.json
+>>> [ 2251.5s] HiGHS: objetivo 47,661,520.253 VALIDA -> equipo02_rerun.json
+>>> [ 2288.9s] HiGHS: objetivo 47,660,067.251 VALIDA -> equipo02_rerun.json
+>>> [ 2303.6s] HiGHS: objetivo 47,653,578.617 VALIDA -> equipo02_rerun.json
+>>> [ 2316.9s] HiGHS: objetivo 47,641,408.895 VALIDA -> equipo02_rerun.json
+LNS: 62 vecindades, 18 con mejora
+mejor objetivo: 47,641,408.895   cota inferior: 45,987,936.598   gap: 3.471 %
+archivo: /tmp/claude-1000/s/280996937526/scratchpad/equipo02_rerun.json

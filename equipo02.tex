@@ -1,0 +1,299 @@
+% =====================================================================
+%  equipo02 — Modelos PLEM utilizados (Concurso Taller 4, Optimización)
+%  Compilar con pdflatex (o en Overleaf):  pdflatex equipo02.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\rfoot{\small equipo02 · página \thepage}
+
+% =====================================================================
+%  DATOS — editar aquí (todo el documento usa estas macros)
+% =====================================================================
+\newcommand{\Equipo}{equipo02}
+\newcommand{\Instancia}{E3-S1972-M10N50}
+\newcommand{\Solver}{HiGHS 1.16.1}
+\newcommand{\Hilos}{12}                       % hilos usados en la corrida
+\newcommand{\TiempoTotal}{2.400}              % --tiempo (s)
+\newcommand{\TiempoMIP}{833}                  % fin de la etapa 1 (s)
+\newcommand{\TiempoArranque}{20}              % heurística equipo00 (s)
+\newcommand{\SubT}{30}                        % límite por subproblema LNS (s)
+
+% Solución entregada
+\newcommand{\ObjEnv}{47.146.711,893}
+\newcommand{\ProdEnv}{39.182.100}
+\newcommand{\EnvioEnv}{7.964.611,893}
+\newcommand{\LaminasEnv}{221}
+\newcommand{\LaminasSitio}{0, 37, 44, 24, 7, 37, 0, 3, 27, 42}
+\newcommand{\ArcosEnv}{82}
+\newcommand{\PesoEnv}{6.424,74}
+\newcommand{\CortesEnv}{3.861}
+\newcommand{\AprovEnv}{84,9}
+
+% Gap de la solución entregada (HiGHS con la entrega como arranque en caliente)
+\newcommand{\CotaEnv}{45.997.668,888}
+\newcommand{\GapEnv}{2,44}
+\newcommand{\TiempoCert}{900}
+\newcommand{\NodosCert}{66.996}
+
+% Corrida (registro de ejecución)
+\newcommand{\ObjPartida}{54.160.590,677}
+\newcommand{\GapPartida}{15,19}
+\newcommand{\ObjFinMIP}{49.024.664,757}
+\newcommand{\CotaMIP}{45.987.936,598}
+\newcommand{\GapFinMIP}{6,19}
+\newcommand{\NodosMIP}{93.704}
+\newcommand{\ItersMIP}{13,6 millones}
+\newcommand{\VecLNS}{62}
+\newcommand{\MejLNS}{18}
+\newcommand{\ObjFinal}{47.641.408,895}
+\newcommand{\GapFinal}{3,47}
+\newcommand{\TiempoFinal}{2.317}
+% =====================================================================
+
+\begin{document}
+
+{\LARGE\bfseries \Equipo{} — Modelos PLEM utilizados\par}
+\vspace{4pt}
+Concurso Taller 4 · Optimización · UNAL 2026-2 · Fase eliminatoria «Corte y Despacho»\\
+\textbf{Instancia del concurso (ayer):} \Instancia{} (ronda integrada) \quad
+\textbf{Solver:} \Solver{} (código abierto, vía \texttt{highspy} en Python) \quad
+\textbf{Programa:} \texttt{solver\_plem/plem.py}
+
+% ---------------------------------------------------------------------
+\section{Resumen}
+La solución entregada (\texttt{\Equipo.json}, instancia \Instancia) tiene un costo total de
+\textbf{\ObjEnv{} COP}: \ProdEnv{} de producción y \EnvioEnv{} de envío. Usa \LaminasEnv{} láminas
+y \ArcosEnv{} arcos de envío. El validador oficial (\texttt{validador.py}) la declara \textsc{válida}.
+HiGHS reporta para ella un \textbf{gap de \GapEnv\,\%}.
+
+El método es \textbf{programación lineal entera mixta (PLEM)} resuelta con HiGHS. La única parte no
+exacta es una heurística constructiva que da la solución de partida (arranque en caliente). El esquema
+tiene tres etapas:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Solución de partida:} heurística voraz con recocido simulado (equipo00), \TiempoArranque{} s.
+  \item \textbf{Modelo PLEM completo} resuelto por ramificación y corte en HiGHS con arranque en caliente;
+        da la mejor solución y la cota inferior (gap).
+  \item \textbf{Búsqueda de vecindad grande (LNS):} se fija la mejor solución salvo una parte y se resuelve
+        de nuevo el mismo modelo PLEM restringido a esa parte.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Problema e instancia}
+Una empresa con varias plantas corta láminas estándar de $2440\times1220$ mm con patrones de corte fijos y
+despacha las piezas a sus clientes. Cada cliente debe recibir exactamente su demanda de cada tipo de pieza,
+puede ser atendido por varias plantas y todo envío planta $\to$ cliente debe pesar al menos $W_{\min}$.
+Se minimiza el costo de láminas y cortes más el costo de transporte.
+
+\begin{center}
+\begin{tabularx}{0.8\textwidth}{Lr}
+\toprule
+Dato & Valor \\ \midrule
+Instancia & \Instancia \\
+Plantas / clientes & 10 / 50 \\
+Tipos de pieza / patrones de corte & 20 / 100 \\
+Piezas demandadas en total & 2.933 \\
+Capacidad total de láminas & 293 \\
+Peso mínimo por arco $W_{\min}$ & 50 kg \\
+Tiempo de la ronda & 2.700 s (45 min) \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\section{Modelos PLEM}
+Los tres modelos salen de un solo programa, que lee la ronda de la instancia. Combinan dos modelos vistos en
+clase: el \textbf{problema de corte con patrones} (\emph{cutting stock}, formulación por patrones) y el
+\textbf{problema de transporte con costo fijo / activación de arcos} (variable binaria que habilita el arco,
+con lote mínimo y máximo).
+
+\subsection{Conjuntos, parámetros y variables}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.2cm}L}
+\toprule
+Símbolo & Significado \\ \midrule
+$i\in I,\ j\in J,\ k\in K,\ p\in P$ & plantas, clientes, tipos de pieza, patrones de corte \\
+$a_{pk}$ & piezas de tipo $k$ que salen de una lámina cortada con el patrón $p$ \\
+$c_{ip}=cl_i+cc_i\,nc_p$ & costo de una lámina con patrón $p$ en la planta $i$ (lámina + cortes) \\
+$cap_i$ & capacidad de láminas de la planta $i$ \\
+$d_{jk}$ & demanda del cliente $j$ de la pieza $k$ \\
+$w_k$ & peso de la pieza $k$ (g) \\
+$T_{ij}$ & tarifa de envío de $i$ a $j$ (COP/kg) \\
+$W_{\min};\ W_j=\sum_k d_{jk}w_k$ & peso mínimo de un arco; peso total de la demanda del cliente $j$ \\
+$inv_{ik}$ & inventario de la pieza $k$ en la planta $i$ (solo ronda red) \\ \midrule
+$x_{ip}\in\mathbb{Z}_+$ & láminas que corta la planta $i$ con el patrón $p$ \\
+$y_{ijk}\in\mathbb{Z}_+$ & piezas $k$ que la planta $i$ envía al cliente $j$ \\
+$z_{ij}\in\{0,1\}$ & 1 si se usa el arco $i\to j$ \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Modelo C — ronda integrada (usado ayer en \Instancia)}
+\begin{align}
+\min\ & \sum_{i}\sum_{p} c_{ip}\,x_{ip} \;+\; \sum_{i}\sum_{j}\sum_{k}\frac{T_{ij}\,w_k}{1000}\,y_{ijk} \label{eq:obj}\\
+\text{s.a.}\ & \sum_{p} x_{ip} \le cap_i && \forall i \label{eq:cap}\\
+& \sum_{i} y_{ijk} = d_{jk} && \forall j,k \label{eq:dem}\\
+& \sum_{j} y_{ijk} \le \sum_{p} a_{pk}\,x_{ip} && \forall i,k \label{eq:acople}\\
+& W_{\min}\,z_{ij} \le \sum_{k} w_k\,y_{ijk} \le \min\Big(W_j,\ \sum_k w_k d_{jk}\Big)\,z_{ij} && \forall i,j \label{eq:peso}\\
+& y_{ijk} \le d_{jk}\,z_{ij} && \forall i,j,k \label{eq:fuerte}\\
+& \sum_{i} z_{ij} \le \left\lfloor W_j / W_{\min} \right\rfloor && \forall j \label{eq:narcos}\\
+& \sum_{i}\sum_{p} a_{pk}\,x_{ip} \ge \sum_{j} d_{jk} && \forall k \label{eq:agregado}\\
+& x_{ip}\in\mathbb{Z}_+,\quad y_{ijk}\in\mathbb{Z}_+,\quad z_{ij}\in\{0,1\} \label{eq:dom}
+\end{align}
+
+\eqref{eq:obj} costo de producción más costo de envío (el peso pasa de g a kg).
+\eqref{eq:cap} capacidad de cada planta.
+\eqref{eq:dem} demanda exacta de cada cliente.
+\eqref{eq:acople} cada planta envía solo lo que corta.
+\eqref{eq:peso} peso mínimo del arco y activación (cargo fijo) con una cota superior ajustada en lugar de una
+$M$ grande.
+\eqref{eq:fuerte} desigualdad fuerte que liga cada envío con su arco.
+\eqref{eq:narcos} corte válido: como cada arco pesa al menos $W_{\min}$, un cliente no puede recibir de más de
+$\lfloor W_j/W_{\min}\rfloor$ plantas.
+\eqref{eq:agregado} corte agregado válido: la producción total cubre la demanda total de cada pieza (refuerza
+la relajación lineal).
+
+\textbf{Reducciones previas:} se eliminan los arcos que nunca alcanzan $W_{\min}$ y los patrones dominados
+(otro patrón da al menos las mismas piezas a costo igual o menor en todas las plantas; en esta instancia
+ninguno de los 100 lo era). Tamaño: \textbf{3.070 variables enteras y 3.007 restricciones}; el presolve de
+HiGHS lo reduce a 2.520 columnas y 1.982 filas.
+
+\subsection{Modelo A — ronda corte}
+\begin{align}
+\min\ & \sum_i\sum_p c_{ip}\,x_{ip} \label{eq:objA}\\
+\text{s.a.}\ & \sum_p x_{ip}\le cap_i\ \ \forall i;\qquad
+\sum_i\sum_p a_{pk}\,x_{ip}\ge \sum_j d_{jk}\ \ \forall k;\qquad x_{ip}\in\mathbb{Z}_+ \label{eq:resA}
+\end{align}
+Problema de corte con patrones fijos y varias plantas (costo y capacidad distintos por planta).
+
+\subsection{Modelo B — ronda red}
+\begin{align}
+\min\ & \sum_i\sum_j\sum_k \frac{T_{ij}\,w_k}{1000}\,y_{ijk} \label{eq:objB}\\
+\text{s.a.}\ & \eqref{eq:dem},\ \eqref{eq:peso},\ \eqref{eq:narcos}, \nonumber\\
+& \sum_j y_{ijk}\le inv_{ik}\ \ \forall i,k;\qquad
+y_{ijk}\le \min(d_{jk},inv_{ik})\,z_{ij}\ \ \forall i,j,k \label{eq:resB}
+\end{align}
+Problema de transporte entero con activación de arcos y lote mínimo, con piezas ya cortadas en inventario.
+
+% ---------------------------------------------------------------------
+\section{Estrategia de solución y criterio de parada}
+Comando:
+\texttt{.venv/bin/python solver\_plem/plem.py --instancia \Instancia.json --equipo \Equipo{} --tiempo \TiempoTotal}
+(\Hilos{} hilos). Cada solución nueva se valida con \texttt{validador.py} antes de escribirse en
+\texttt{\Equipo.json}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}L>{\raggedright\arraybackslash}p{3.9cm}}
+\toprule
+Etapa & Qué hace & Criterio de parada \\ \midrule
+0. Solución de partida &
+Heurística de equipo00: voraz (cada planta corta con el patrón de mejor relación área útil/costo) y
+recocido simulado con penalización que mueve piezas entre plantas hasta cumplir capacidad y peso mínimo.
+Se entrega de inmediato y se pasa a HiGHS como arranque en caliente. &
+\TiempoArranque{} s \\ \addlinespace
+1. PLEM completo (modelo C) &
+Ramificación y corte en HiGHS: presolve, relajación lineal por simplex dual, planos de corte, heurísticas
+internas y poda con la solución de partida. &
+$\max(60\text{ s},\,35\,\%$ del tiempo restante$)=\TiempoMIP$ s, o gap 0\,\%
+(\texttt{mip\_rel\_gap}$=0$, \texttt{mip\_abs\_gap}$=0{,}001$ COP) \\ \addlinespace
+2. LNS sobre el PLEM &
+Se fija la mejor solución salvo una vecindad y HiGHS resuelve el PLEM restringido: (a) 2--3 plantas
+completas (producción y envíos) o (b) un grupo de clientes cercanos con toda la producción libre (60\,\% de
+las veces). Si un subproblema se resuelve al óptimo sin mejorar, la vecindad crece. &
+Cada subproblema: \SubT{} s o su óptimo. Etapa: hasta completar \TiempoTotal{} s \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Criterio de parada global:} límite de tiempo de \TiempoTotal{} s dentro de los 45 min de la ronda,
+para dejar margen y subir el archivo; \texttt{Ctrl-C} también detiene el solver conservando la mejor
+solución. El gap global sale de la cota inferior del PLEM completo (etapa 1), porque los subproblemas del LNS
+no dan cota global.
+
+% ---------------------------------------------------------------------
+\section{Soluciones encontradas y gap}
+\subsection{Solución entregada}
+\begin{center}
+\begin{tabularx}{0.9\textwidth}{Lr}
+\toprule
+Concepto & Valor \\ \midrule
+Costo total & \ObjEnv{} COP \\
+Costo de producción / de envío & \ProdEnv{} / \EnvioEnv{} COP \\
+Láminas por planta (0--9) & \LaminasSitio{} (total \LaminasEnv) \\
+Cortes / aprovechamiento de lámina & \CortesEnv{} / \AprovEnv\,\% \\
+Arcos de envío / peso enviado & \ArcosEnv{} / \PesoEnv{} kg \\
+Cota inferior (HiGHS) & \CotaEnv{} COP \\
+\textbf{Gap reportado por HiGHS} & \textbf{\GapEnv\,\%} \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Cómo se obtuvo el gap:} se cargó \texttt{\Equipo.json} como arranque en caliente del modelo C
+(\texttt{plem.py --inicial \Equipo.json --arranque 0 --lns no --tiempo \TiempoCert}) y HiGHS corrió
+ramificación y corte \TiempoCert{} s (\NodosCert{} nodos, estado \emph{Time limit reached}). Reporta
+\emph{Primal bound} \ObjEnv, \emph{Dual bound} \CotaEnv{} y \emph{Gap} \GapEnv\,\%. En ese tiempo no encontró
+una solución mejor: la entrega está como máximo a \GapEnv\,\% del óptimo.
+
+\subsection{Registro de ejecución}
+\begin{center}
+\begin{tabular}{rlrr}
+\toprule
+Tiempo & Etapa / origen & Costo (COP) & Gap HiGHS \\ \midrule
+% --- editar filas con el registro de la corrida ---
+20 s      & 0. Partida: equipo00 (voraz + recocido simulado) & \ObjPartida    & \GapPartida\,\% \\
+64 s      & 1. PLEM completo (HiGHS)                         & 53.906.318,775 & 14,79\,\% \\
+88 s      & 1. PLEM completo (HiGHS)                         & 49.511.738,288 & 7,21\,\% \\
+710 s     & 1. PLEM completo (HiGHS)                         & \ObjFinMIP     & \GapFinMIP\,\% \\
+\TiempoMIP{} s & Fin etapa 1 (límite de tiempo)              & \ObjFinMIP     & \GapFinMIP\,\% \\
+1.072 s   & 2. LNS                                           & 48.522.165,469 & 5,22\,\% \\
+1.458 s   & 2. LNS                                           & 48.294.503,404 & 4,78\,\% \\
+1.734 s   & 2. LNS                                           & 47.999.409,783 & 4,19\,\% \\
+1.931 s   & 2. LNS                                           & 47.777.433,084 & 3,75\,\% \\
+\TiempoFinal{} s & 2. LNS (última mejora; parada a los \TiempoTotal{} s) & \ObjFinal & \GapFinal\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fin del PLEM completo (\TiempoMIP{} s): estado \emph{Time limit reached}, mejor solución \ObjFinMIP, cota
+inferior \CotaMIP, \textbf{gap \GapFinMIP\,\%}, \NodosMIP{} nodos y \ItersMIP{} de iteraciones simplex.
+LNS: \VecLNS{} subproblemas, \MejLNS{} con mejora. Final: \textbf{\ObjFinal{} COP, gap \GapFinal\,\%}
+respecto a la misma cota. En las filas del LNS el gap se calcula con la cota de la etapa 1.
+
+% ---------------------------------------------------------------------
+\section{Modelos para la sesión de hoy}
+Se usa el mismo programa y la misma estrategia de tres etapas; el modelo se elige automáticamente según la
+ronda de la instancia:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Ronda corte:} modelo A \eqref{eq:objA}--\eqref{eq:resA}. Partida voraz; PLEM el 35\,\% del
+        tiempo; luego LNS por plantas.
+  \item \textbf{Ronda red:} modelo B \eqref{eq:objB}--\eqref{eq:resB}. Partida por recocido simulado; solo
+        PLEM, sin LNS, hasta el óptimo (gap 0\,\%) o el límite de tiempo.
+  \item \textbf{Ronda integrada:} modelo C \eqref{eq:obj}--\eqref{eq:dom}, igual que ayer.
+\end{itemize}
+Criterio de parada: \texttt{--tiempo \TiempoTotal} s dentro de una ronda de 45 min, o gap 0\,\%. Se guarda el
+registro completo de consola de cada corrida y, si hay que reiniciar, la mejor entrega se pasa como arranque
+en caliente con \texttt{--inicial}.
+
+Resultados de prueba del mismo esquema en las instancias de práctica:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Instancia & Partida (equipo00) & PLEM / PLEM + LNS & Tiempo & Gap \\ \midrule
+E1 corte      & 40.707.000 & 38.743.000                 & 120 s   & 0,09\,\% \\
+E2 red        & 13.884.656 & 11.100.814,832 (óptimo)    & 33 s    & 0\,\% \\
+E3 integrado  & 66.381.349 & 63.164.021                 & 2.400 s & 0,20\,\% \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
